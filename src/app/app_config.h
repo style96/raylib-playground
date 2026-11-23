@@ -1,6 +1,4 @@
 #pragma once
-#include "raylib.h"
-#include <cstddef>
 
 namespace windowConfig {
 constexpr int width = 1280;

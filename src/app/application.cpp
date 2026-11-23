@@ -1,9 +1,6 @@
 #include "application.h"
-#include "../helpers/helper.h"
 #include "../rendering/blink_animation.h"
 #include "../rendering/blink_overlay.h"
-#include <algorithm>
-#include <iostream>
 
 using namespace windowConfig;
 Application::Application(BlinkSource &blinkSource)
