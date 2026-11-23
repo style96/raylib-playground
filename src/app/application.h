@@ -13,8 +13,5 @@ private:
 
 public:
   explicit Application(BlinkSource &blinkSource);
-  void DrawGroundLine(Color color);
-  void DrawPlayer(Color color);
-  void DrawObstacles(Color color);
   void Run();
 };

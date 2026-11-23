@@ -1,8 +1,6 @@
 #include "Obstacle.h"
 #include "../../helpers/helper.h"
 
-Obstacle::~Obstacle() {}
-
 void Obstacle::Spawn(float x, float groundY) {
   const float width = RandFloat(18.0f, 34.0f);
   const float height = RandFloat(30.0f, 60.0f);
