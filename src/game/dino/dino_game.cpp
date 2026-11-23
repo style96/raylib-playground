@@ -20,6 +20,7 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
     elapsedSeconds += dt;
     if (blinkDetected) {
       AdjustDifficulty(+1);
+      elapsedSecondsEyesOpen = 0.0f;
     } else {
       elapsedSecondsEyesOpen += dt;
       if (elapsedSecondsEyesOpen >= 8.0f) {
