@@ -17,7 +17,6 @@ add_executable(raylib_playground src/main.cpp
   src/input/mock_blink_source.cpp
   src/app/Obstacle.cpp
   src/helpers/helper.cpp
-  src/app/Cactus.cpp
   src/app/Dino.cpp
   )
 target_compile_features(raylib_playground PRIVATE cxx_std_20)

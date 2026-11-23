@@ -21,7 +21,7 @@ void Obstacle::update(float dt) {
 
 void Obstacle::render() { DrawRectangleRec(rect, BLACK); }
 
-bool Obstacle::isActive() { return active; }
+bool Obstacle::isActive() const { return active; }
 
 Vector2 Obstacle::getPosition() { return Vector2{rect.x, rect.y}; }
 

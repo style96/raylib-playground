@@ -12,7 +12,7 @@ public:
   virtual void update(float dt);
   void Spawn(float x, float groundY);
   virtual void render();
-  bool isActive();
+  bool isActive() const;
   Vector2 getPosition();
   Vector2 getSize();
 };

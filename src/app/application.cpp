@@ -66,7 +66,8 @@ void Application::Run() {
 
 void Application::StartRound() {
   obstacles.clear();
-  obstacles.push_back(std::make_unique<Cactus>());
+  spawnTimer = 0.0f;
+  spawnInterval = 2.0f;
   const float groundY = GetScreenHeight() * 0.7f;
   dino->Reset(groundY);
 
@@ -84,21 +85,19 @@ void Application::DrawPlayer(Color color) { dino->render(); }
 
 void Application::UpdateObstacles(float dt) {
   for (auto &obstacle : obstacles) {
-    obstacle->update(dt);
+    obstacle.update(dt);
   }
-  obstacles.erase(std::remove_if(obstacles.begin(), obstacles.end(),
-                                 [](const auto &obstacle) {
-                                   return !obstacle->isActive();
-                                 }),
-                  obstacles.end());
+  obstacles.erase(
+      std::remove_if(obstacles.begin(), obstacles.end(),
+                     [](const auto &obstacle) { return !obstacle.isActive(); }),
+      obstacles.end());
   spawnTimer += dt;
   if (spawnTimer >= spawnInterval) {
     spawnTimer -= spawnInterval;
 
-    auto cactus = std::make_unique<Cactus>();
     const float screenWidth = static_cast<float>(GetScreenWidth());
-    cactus->Spawn(screenWidth, GetScreenHeight() * 0.7f);
-    obstacles.push_back(std::move(cactus));
+    const float groundY = GetScreenHeight() * 0.7f;
+    obstacles.emplace_back().Spawn(screenWidth, groundY);
     spawnInterval = RandFloat(0.9f, 1.6f);
   }
 }
@@ -109,23 +108,23 @@ void Application::DrawObstacles(Color color) {
   // Move obstacles
   for (auto &obstacle : obstacles) {
     std::cout << "Application::DrawCollision for loop obstacle active :"
-              << obstacle->isActive() << std::endl;
+              << obstacle.isActive() << std::endl;
 
-    if (!obstacle->isActive()) {
+    if (!obstacle.isActive()) {
       continue;
     }
 
-    obstacle->render();
+    obstacle.render();
   }
 }
 
 bool Application::CheckCollision() {
   bool ret = false;
   for (auto &obs : obstacles) {
-    if (obs->isActive()) {
+    if (obs.isActive()) {
       ret = CheckCollisionRecs(
-          Rectangle{obs->getPosition().x, obs->getPosition().y,
-                    obs->getSize().x, obs->getSize().y},
+          Rectangle{obs.getPosition().x, obs.getPosition().y, obs.getSize().x,
+                    obs.getSize().y},
           Rectangle{dino->getPosition().x, dino->getPosition().y,
                     dino->getSize().x, dino->getSize().y});
       if (ret == true)
