@@ -3,7 +3,7 @@
 #include <cmath>
 
 namespace {
-constexpr float blinkIntervalSeconds = 3.0f;
+constexpr float blinkIntervalSeconds = 10.0f;
 }
 
 bool MockBlinkSource::Poll(float deltaSeconds) {

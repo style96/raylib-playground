@@ -1,6 +1,7 @@
 #include "dino_game.h"
 #include "../../helpers/helper.h"
 #include <algorithm>
+#include <string>
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
                       float screenWidth, float groundY, bool blinkDetected) {
@@ -17,6 +18,13 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
     UpdateObstacles(dt, screenWidth, groundY);
     if (blinkDetected) {
       AdjustDifficulty(+1);
+    } else {
+      elapsedSecondsEyesOpen += dt;
+      if (elapsedSecondsEyesOpen >= 8.0f) {
+        /*after 8 seconds lower siffuculty */
+        AdjustDifficulty(-1);
+        elapsedSecondsEyesOpen = 0.0f;
+      }
     }
     if (CheckCollision()) {
       state_ = ScreenState::GameOver;
@@ -32,6 +40,7 @@ void DinoGame::StartRound(float groundY) {
   spawnTimer_ = 0.0f;
   spawnInterval_ = firstSpawnInterval_;
   difficultyLevel_ = 1;
+  elapsedSecondsEyesOpen = 0.0f;
   state_ = ScreenState::Playing;
 }
 
@@ -93,6 +102,8 @@ void DinoGame::AdjustDifficulty(int delta) {
 }
 
 void DinoGame::Draw(float screenWidth, float groundY) {
+  std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
+  const char *cstr = str.c_str();
   switch (state_) {
   case ScreenState::Menu:
     DrawText("Press Enter to start", 40, 40, 32, BLACK);
@@ -101,10 +112,10 @@ void DinoGame::Draw(float screenWidth, float groundY) {
   case ScreenState::Playing:
     DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, 5.0f, BLACK);
     dino_.render();
-
     for (auto &obstacle : obstacles_) {
       obstacle.render();
     }
+    DrawText(cstr, 50, 50, 20, BLACK);
     break;
 
   case ScreenState::GameOver:

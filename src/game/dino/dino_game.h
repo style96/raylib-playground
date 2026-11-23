@@ -12,9 +12,7 @@ private:
   void StartRound(float groundY);
   void UpdateObstacles(float dt, float screenWidth, float groundY);
   bool CheckCollision();
-
   void AdjustDifficulty(int delta);
-
   ScreenState state_ = ScreenState::Menu;
   Dino dino_;
   std::vector<Obstacle> obstacles_;
@@ -23,6 +21,7 @@ private:
   float spawnTimer_ = 0.0f;
   float spawnInterval_ = firstSpawnInterval_;
   int difficultyLevel_ = 1;
+  float elapsedSecondsEyesOpen = 0.0f;
 
 public:
   void Update(float dt, bool enterPressed, bool jumpPressed, float screenWidth,
