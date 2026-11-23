@@ -7,7 +7,7 @@
 
 using namespace windowConfig;
 Application::Application(BlinkSource &blinkSource)
-    : blinkSource_(blinkSource), dino(std::make_unique<Dino>()) {}
+    : blinkSource_(blinkSource) {}
 
 void Application::Run() {
   InitWindow(windowConfig::width, windowConfig::height, windowConfig::title);
@@ -31,7 +31,7 @@ void Application::Run() {
     case ScreenState::STATE_PLAYING: {
       const float groundY = GetScreenHeight() * 0.7f;
       const bool jumpPressed = IsKeyPressed(KEY_UP);
-      dino->update(frameSeconds, jumpPressed, groundY);
+      dino.update(frameSeconds, jumpPressed, groundY);
       UpdateObstacles(frameSeconds);
       if (CheckCollision()) {
         game_state_ = ScreenState::STATE_GAME_OVER;
@@ -69,7 +69,7 @@ void Application::StartRound() {
   spawnTimer = 0.0f;
   spawnInterval = 2.0f;
   const float groundY = GetScreenHeight() * 0.7f;
-  dino->Reset(groundY);
+  dino.Reset(groundY);
 
   game_state_ = ScreenState::STATE_PLAYING;
 }
@@ -81,7 +81,7 @@ void Application::DrawGroundLine(Color color) {
   DrawLineEx(groundStart, groundEnd, 5.0f, color);
 }
 
-void Application::DrawPlayer(Color color) { dino->render(); }
+void Application::DrawPlayer(Color color) { dino.render(); }
 
 void Application::UpdateObstacles(float dt) {
   for (auto &obstacle : obstacles) {
@@ -125,8 +125,8 @@ bool Application::CheckCollision() {
       ret = CheckCollisionRecs(
           Rectangle{obs.getPosition().x, obs.getPosition().y, obs.getSize().x,
                     obs.getSize().y},
-          Rectangle{dino->getPosition().x, dino->getPosition().y,
-                    dino->getSize().x, dino->getSize().y});
+          Rectangle{dino.getPosition().x, dino.getPosition().y,
+                    dino.getSize().x, dino.getSize().y});
       if (ret == true)
         return true;
     }

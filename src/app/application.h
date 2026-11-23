@@ -10,7 +10,7 @@
 class Application {
 private:
   BlinkSource &blinkSource_;
-  std::unique_ptr<Dino> dino;
+  Dino dino;
   std::vector<Obstacle> obstacles;
   enum class ScreenState { STATE_MENU, STATE_PLAYING, STATE_GAME_OVER };
   ScreenState game_state_ = ScreenState::STATE_MENU;
