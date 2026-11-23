@@ -2,9 +2,23 @@
 
 void Dino::render() { DrawRectangleRec(player, color); }
 
-void Dino::update(float dt) {
-  const float groundY = GetScreenHeight() * 0.7f;
-  player = Rectangle{100, groundY - 150.0f, 120.0f, 150.0f};
+void Dino::Reset(float groundY) {
+  player = Rectangle{100.0f, groundY - 150.0f, 120.0f, 150.0f};
+  velocityY = 0.0f;
+}
+void Dino::update(float dt, bool jumpPressed, float groundY) {
+  const float standingY = groundY - player.height;
+  const bool grounded = player.y >= standingY;
+  if (grounded && jumpPressed) {
+    velocityY = -jumpSpeed;
+  }
+
+  player.y += velocityY * dt + 0.5f * gravity * dt * dt;
+  velocityY += gravity * dt;
+  if (player.y >= standingY) {
+    player.y = standingY;
+    velocityY = 0.0f;
+  }
 }
 
 Vector2 Dino::getPosition() { return Vector2{player.x, player.y}; }

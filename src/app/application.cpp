@@ -29,7 +29,9 @@ void Application::Run() {
       break;
     }
     case ScreenState::STATE_PLAYING: {
-      dino->update(frameSeconds);
+      const float groundY = GetScreenHeight() * 0.7f;
+      const bool jumpPressed = IsKeyPressed(KEY_UP);
+      dino->update(frameSeconds, jumpPressed, groundY);
       UpdateObstacles(frameSeconds);
       if (CheckCollision()) {
         game_state_ = ScreenState::STATE_GAME_OVER;
@@ -65,6 +67,8 @@ void Application::Run() {
 void Application::StartRound() {
   obstacles.clear();
   obstacles.push_back(std::make_unique<Cactus>());
+  const float groundY = GetScreenHeight() * 0.7f;
+  dino->Reset(groundY);
 
   game_state_ = ScreenState::STATE_PLAYING;
 }
