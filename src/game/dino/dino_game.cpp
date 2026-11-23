@@ -1,6 +1,7 @@
 #include "dino_game.h"
 #include "../../helpers/helper.h"
 #include <algorithm>
+#include <iostream>
 #include <string>
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
@@ -16,6 +17,7 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
   case ScreenState::Playing:
     dino_.update(dt, jumpPressed, groundY);
     UpdateObstacles(dt, screenWidth, groundY);
+    elapsedSeconds += dt;
     if (blinkDetected) {
       AdjustDifficulty(+1);
     } else {
@@ -29,6 +31,10 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
     if (CheckCollision()) {
       state_ = ScreenState::GameOver;
     }
+    if (elapsedSeconds >= 0.5f) {
+      score++;
+      elapsedSeconds = 0;
+    }
     break;
   }
 }
@@ -40,6 +46,8 @@ void DinoGame::StartRound(float groundY) {
   spawnTimer_ = 0.0f;
   spawnInterval_ = firstSpawnInterval_;
   difficultyLevel_ = 1;
+  score = 0;
+  elapsedSeconds = 0;
   elapsedSecondsEyesOpen = 0.0f;
   state_ = ScreenState::Playing;
 }
@@ -104,6 +112,8 @@ void DinoGame::AdjustDifficulty(int delta) {
 void DinoGame::Draw(float screenWidth, float groundY) {
   std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
   const char *cstr = str.c_str();
+  std::string str_score = "Score = " + std::to_string(score);
+  const char *cstr_score = str_score.c_str();
   switch (state_) {
   case ScreenState::Menu:
     DrawText("Press Enter to start", 40, 40, 32, BLACK);
@@ -115,12 +125,14 @@ void DinoGame::Draw(float screenWidth, float groundY) {
     for (auto &obstacle : obstacles_) {
       obstacle.render();
     }
-    DrawText(cstr, 50, 50, 20, BLACK);
+    DrawText(cstr, 50, 50, 24, BLACK);
+    DrawText(cstr_score, static_cast<int>(screenWidth) - 164, 50, 24, BLACK);
     break;
 
   case ScreenState::GameOver:
     DrawText("Game Over", 40, 40, 50, BLACK);
-    DrawText("Press Enter to restart", 40, 105, 24, BLACK);
+    DrawText(cstr_score, 40, 105, 24, BLACK);
+    DrawText("Press Enter to restart", 40, 140, 24, BLACK);
     break;
   }
 }

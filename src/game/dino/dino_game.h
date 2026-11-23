@@ -22,6 +22,8 @@ private:
   float spawnInterval_ = firstSpawnInterval_;
   int difficultyLevel_ = 1;
   float elapsedSecondsEyesOpen = 0.0f;
+  int score = 0;
+  float elapsedSeconds = 0;
 
 public:
   void Update(float dt, bool enterPressed, bool jumpPressed, float screenWidth,
