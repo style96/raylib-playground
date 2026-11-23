@@ -19,9 +19,10 @@ void Application::Run() {
     const bool jumpPressed = IsKeyPressed(KEY_UP);
     const bool manualBlink = IsKeyPressed(KEY_SPACE);
     const bool sourceBlink = blinkSource_.Poll(dt);
-
-    game_.Update(dt, enterPressed, jumpPressed, screenWidth, groundY);
-    blinkAnimation.Update(dt, sourceBlink || manualBlink);
+    const bool blinkDetected = sourceBlink || manualBlink;
+    game_.Update(dt, enterPressed, jumpPressed, screenWidth, groundY,
+                 blinkDetected);
+    blinkAnimation.Update(dt, blinkDetected);
 
     BeginDrawing();
     ClearBackground(RAYWHITE);

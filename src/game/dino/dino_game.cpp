@@ -1,8 +1,9 @@
 #include "dino_game.h"
 #include "../../helpers/helper.h"
+#include <algorithm>
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
-                      float screenWidth, float groundY) {
+                      float screenWidth, float groundY, bool blinkDetected) {
   switch (state_) {
   case ScreenState::Menu:
   case ScreenState::GameOver:
@@ -14,7 +15,9 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
   case ScreenState::Playing:
     dino_.update(dt, jumpPressed, groundY);
     UpdateObstacles(dt, screenWidth, groundY);
-
+    if (blinkDetected) {
+      AdjustDifficulty(+1);
+    }
     if (CheckCollision()) {
       state_ = ScreenState::GameOver;
     }
@@ -28,6 +31,7 @@ void DinoGame::StartRound(float groundY) {
 
   spawnTimer_ = 0.0f;
   spawnInterval_ = firstSpawnInterval_;
+  difficultyLevel_ = 1;
   state_ = ScreenState::Playing;
 }
 
@@ -46,7 +50,22 @@ void DinoGame::UpdateObstacles(float dt, float screenWidth, float groundY) {
     auto &obstacle = obstacles_.emplace_back();
     obstacle.Spawn(screenWidth, groundY);
 
-    spawnInterval_ = RandFloat(0.9f, 1.6f);
+    switch (difficultyLevel_) {
+    case 1:
+      spawnInterval_ = RandFloat(0.9f, 1.6f);
+      break;
+    case 2:
+      spawnInterval_ = RandFloat(0.8f, 1.4f);
+      break;
+
+    case 3:
+      spawnInterval_ = RandFloat(0.6f, 1.1f);
+      break;
+
+    default:
+      spawnInterval_ = RandFloat(0.9f, 1.6f);
+      break;
+    }
   }
 }
 
@@ -67,6 +86,10 @@ bool DinoGame::CheckCollision() {
   }
 
   return false;
+}
+
+void DinoGame::AdjustDifficulty(int delta) {
+  difficultyLevel_ = std::clamp(difficultyLevel_ + delta, 1, 3);
 }
 
 void DinoGame::Draw(float screenWidth, float groundY) {
