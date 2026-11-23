@@ -3,8 +3,10 @@
 #include "input/smartspectra_source.h"
 
 int main() {
-  // MockBlinkSource mockBlink;
   SmartSpectraSource smartSpectraSource;
+  if (!smartSpectraSource.Start()) {
+    return 1;
+  }
   Application app{smartSpectraSource};
   app.Run();
   return 0;
