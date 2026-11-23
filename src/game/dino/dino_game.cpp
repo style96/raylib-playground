@@ -1,0 +1,92 @@
+#include "dino_game.h"
+#include "../../helpers/helper.h"
+
+void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
+                      float screenWidth, float groundY) {
+  switch (state_) {
+  case ScreenState::Menu:
+  case ScreenState::GameOver:
+    if (enterPressed) {
+      StartRound(groundY);
+    }
+    break;
+
+  case ScreenState::Playing:
+    dino_.update(dt, jumpPressed, groundY);
+    UpdateObstacles(dt, screenWidth, groundY);
+
+    if (CheckCollision()) {
+      state_ = ScreenState::GameOver;
+    }
+    break;
+  }
+}
+
+void DinoGame::StartRound(float groundY) {
+  dino_.Reset(groundY);
+  obstacles_.clear();
+
+  spawnTimer_ = 0.0f;
+  spawnInterval_ = firstSpawnInterval_;
+  state_ = ScreenState::Playing;
+}
+
+void DinoGame::UpdateObstacles(float dt, float screenWidth, float groundY) {
+  for (auto &obstacle : obstacles_) {
+    obstacle.update(dt);
+  }
+
+  std::erase_if(obstacles_,
+                [](const Obstacle &obstacle) { return !obstacle.isActive(); });
+
+  spawnTimer_ += dt;
+  if (spawnTimer_ >= spawnInterval_) {
+    spawnTimer_ -= spawnInterval_;
+
+    auto &obstacle = obstacles_.emplace_back();
+    obstacle.Spawn(screenWidth, groundY);
+
+    spawnInterval_ = RandFloat(0.9f, 1.6f);
+  }
+}
+
+bool DinoGame::CheckCollision() {
+  const Vector2 playerPosition = dino_.getPosition();
+  const Vector2 playerSize = dino_.getSize();
+  const Rectangle playerBounds{playerPosition.x, playerPosition.y, playerSize.x,
+                               playerSize.y};
+
+  for (auto &obstacle : obstacles_) {
+    const Vector2 position = obstacle.getPosition();
+    const Vector2 size = obstacle.getSize();
+    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
+
+    if (CheckCollisionRecs(playerBounds, obstacleBounds)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+void DinoGame::Draw(float screenWidth, float groundY) {
+  switch (state_) {
+  case ScreenState::Menu:
+    DrawText("Press Enter to start", 40, 40, 32, BLACK);
+    break;
+
+  case ScreenState::Playing:
+    DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, 5.0f, BLACK);
+    dino_.render();
+
+    for (auto &obstacle : obstacles_) {
+      obstacle.render();
+    }
+    break;
+
+  case ScreenState::GameOver:
+    DrawText("Game Over", 40, 40, 50, BLACK);
+    DrawText("Press Enter to restart", 40, 105, 24, BLACK);
+    break;
+  }
+}

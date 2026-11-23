@@ -15,9 +15,10 @@ add_executable(raylib_playground src/main.cpp
   src/rendering/blink_animation.cpp
   src/rendering/blink_overlay.cpp
   src/input/mock_blink_source.cpp
-  src/app/Obstacle.cpp
+  src/game/dino/Obstacle.cpp
   src/helpers/helper.cpp
-  src/app/Dino.cpp
+  src/game/dino/Dino.cpp
+  src/game/dino/dino_game.cpp
   )
 target_compile_features(raylib_playground PRIVATE cxx_std_20)
 target_link_libraries(raylib_playground PRIVATE SmartSpectra::SDK raylib)

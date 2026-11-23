@@ -1,5 +1,5 @@
 #include "Obstacle.h"
-#include "../helpers/helper.h"
+#include "../../helpers/helper.h"
 
 Obstacle::~Obstacle() {}
 

@@ -1,0 +1,28 @@
+#pragma once
+
+#include "Dino.h"
+#include "Obstacle.h"
+
+#include <vector>
+
+class DinoGame {
+private:
+  enum class ScreenState { Menu, Playing, GameOver };
+
+  void StartRound(float groundY);
+  void UpdateObstacles(float dt, float screenWidth, float groundY);
+  bool CheckCollision();
+
+  ScreenState state_ = ScreenState::Menu;
+  Dino dino_;
+  std::vector<Obstacle> obstacles_;
+
+  static constexpr float firstSpawnInterval_ = 2.0f;
+  float spawnTimer_ = 0.0f;
+  float spawnInterval_ = firstSpawnInterval_;
+
+public:
+  void Update(float dt, bool enterPressed, bool jumpPressed, float screenWidth,
+              float groundY);
+  void Draw(float screenWidth, float groundY);
+};
