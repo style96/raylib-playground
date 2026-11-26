@@ -5,7 +5,8 @@
 #include <string>
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
-                      float screenWidth, float groundY, bool blinkDetected) {
+                      float screenWidth, float groundY, bool blinkDetected,
+                      bool downPressed) {
   switch (state_) {
   case ScreenState::Menu:
   case ScreenState::GameOver:
@@ -15,7 +16,7 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
     break;
 
   case ScreenState::Playing:
-    dino_.update(dt, jumpPressed, groundY);
+    dino_.update(dt, jumpPressed, groundY, downPressed);
     UpdateObstacles(dt, screenWidth, groundY);
     elapsedSeconds += dt;
     if (blinkDetected) {
@@ -110,8 +111,7 @@ void DinoGame::AdjustDifficulty(int delta) {
   difficultyLevel_ = std::clamp(difficultyLevel_ + delta, 1, 3);
 }
 
-void DinoGame::Draw(float screenWidth, float groundY,
-                    bool cameraPreviewVisible) {
+void DinoGame::Draw(float screenWidth, float groundY, float screenHeight) {
   std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
   const char *cstr = str.c_str();
   std::string str_score = "Score = " + std::to_string(score);
@@ -122,24 +122,49 @@ void DinoGame::Draw(float screenWidth, float groundY,
     break;
 
   case ScreenState::Playing:
-    DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, 5.0f, BLACK);
-    dino_.render();
-    for (auto &obstacle : obstacles_) {
-      obstacle.render();
-    }
-    DrawText(cstr, 50, 50, 24, BLACK);
-    if (cameraPreviewVisible) {
-      DrawText(cstr_score, 50, 82, 24, BLACK);
-    } else {
-      DrawText(cstr_score, static_cast<int>(screenWidth) - 164, 50, 24, BLACK);
-    }
+    drawWorld(screenWidth, groundY);
+    drawHud();
     break;
 
   case ScreenState::GameOver:
-
-    DrawText("Game Over", 40, 40, 50, BLACK);
-    DrawText(cstr_score, 40, 105, 24, BLACK);
-    DrawText("Press Enter to restart", 40, 140, 24, BLACK);
+    drawWorld(screenWidth, groundY);
+    drawHud();
+    drawGameOverOverlay(screenWidth, screenHeight);
     break;
   }
+}
+
+void DinoGame::drawMenu() const {
+  DrawText("Press Enter to start", 40, 40, 32, BLACK);
+}
+
+void DinoGame::drawWorld(float screenWidth, float groundY) {
+  DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, 5.0f, BLACK);
+  dino_.render();
+  for (auto &obstacle : obstacles_) {
+    obstacle.render();
+  }
+}
+
+void DinoGame::drawHud() const {
+  std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
+  const char *cstr = str.c_str();
+  std::string str_score = "Score = " + std::to_string(score);
+  const char *cstr_score = str_score.c_str();
+  DrawText(cstr, 50, 50, 24, BLACK);
+  DrawText(cstr_score, 50, 82, 24, BLACK);
+}
+
+void DinoGame::drawGameOverOverlay(float screenWidth,
+                                   float screenHeight) const {
+
+  int titleFontSize = 48;
+  int titleWidth = MeasureText("Game Over", titleFontSize);
+  DrawText("Game Over", (screenWidth - titleWidth) / 2, screenHeight / 2 - 50,
+           titleFontSize, BLACK);
+
+  int subFontSize = 24;
+  int subWidth = MeasureText("Press Enter to restart", subFontSize);
+  DrawText("Press Enter to restart", (screenWidth - subWidth) / 2,
+           screenHeight / 2 + 10, subFontSize, BLACK);
 }

@@ -14,7 +14,7 @@ public:
   ~Dino() = default;
   void Reset(float groundY);
   void render();
-  void update(float dt, bool jumpPressed, float groundY);
+  void update(float dt, bool jumpPressed, float groundY, bool downPressed);
   Vector2 getPosition();
   Vector2 getSize();
 };

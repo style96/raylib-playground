@@ -17,19 +17,22 @@ void Application::Run(SmartSpectraSource *cameraSource) {
   while (!WindowShouldClose()) {
     const float dt = GetFrameTime();
     const float screenWidth = static_cast<float>(GetScreenWidth());
-    const float groundY = GetScreenHeight() * 0.7f;
+    const float screenHeight = static_cast<float>(GetScreenHeight());
+    const float groundY = screenHeight * 0.7f;
 
     const bool enterPressed = IsKeyPressed(KEY_ENTER);
     const bool jumpPressed = IsKeyPressed(KEY_UP);
+    const bool downPressed = IsKeyPressed(KEY_DOWN);
     const bool manualBlink = IsKeyPressed(KEY_SPACE);
     const bool sourceBlink = blinkSource_.Poll(dt);
     const bool blinkDetected = sourceBlink || manualBlink;
     game_.Update(dt, enterPressed, jumpPressed, screenWidth, groundY,
-                 blinkDetected);
+                 blinkDetected, downPressed);
     blinkAnimation.Update(dt, blinkDetected);
 
     if (cameraSource && cameraSource->TakePreviewFrame(previewFrame)) {
-      if (previewTexture.id != 0 && previewTexture.width == previewFrame.width &&
+      if (previewTexture.id != 0 &&
+          previewTexture.width == previewFrame.width &&
           previewTexture.height == previewFrame.height) {
         UpdateTexture(previewTexture, previewFrame.rgb.data());
       } else {
@@ -37,7 +40,8 @@ void Application::Run(SmartSpectraSource *cameraSource) {
           UnloadTexture(previewTexture);
         }
         const Image image{previewFrame.rgb.data(), previewFrame.width,
-                          previewFrame.height, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8};
+                          previewFrame.height, 1,
+                          PIXELFORMAT_UNCOMPRESSED_R8G8B8};
         previewTexture = LoadTextureFromImage(image);
         if (previewTexture.id != 0) {
           SetTextureFilter(previewTexture, TEXTURE_FILTER_BILINEAR);
@@ -48,7 +52,7 @@ void Application::Run(SmartSpectraSource *cameraSource) {
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
-    game_.Draw(screenWidth, groundY, previewTexture.id != 0);
+    game_.Draw(screenWidth, groundY, screenHeight);
     if (previewTexture.id != 0) {
       constexpr float margin = 16.0f;
       const float width = static_cast<float>(previewTexture.width);

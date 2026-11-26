@@ -27,6 +27,10 @@ private:
 
 public:
   void Update(float dt, bool enterPressed, bool jumpPressed, float screenWidth,
-              float groundY, bool blinkDetected);
-  void Draw(float screenWidth, float groundY, bool cameraPreviewVisible = false);
+              float groundY, bool blinkDetected, bool downPressed);
+  void Draw(float screenWidth, float groundY, float screenHeight);
+  void drawMenu() const;
+  void drawWorld(float screenWidth, float groundY);
+  void drawHud() const;
+  void drawGameOverOverlay(float screenWidth, float screenHeight) const;
 };
