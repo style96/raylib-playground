@@ -8,6 +8,6 @@ int main() {
     return 1;
   }
   Application app{smartSpectraSource};
-  app.Run();
+  app.Run(&smartSpectraSource);
   return 0;
 }

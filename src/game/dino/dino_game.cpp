@@ -110,7 +110,8 @@ void DinoGame::AdjustDifficulty(int delta) {
   difficultyLevel_ = std::clamp(difficultyLevel_ + delta, 1, 3);
 }
 
-void DinoGame::Draw(float screenWidth, float groundY) {
+void DinoGame::Draw(float screenWidth, float groundY,
+                    bool cameraPreviewVisible) {
   std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
   const char *cstr = str.c_str();
   std::string str_score = "Score = " + std::to_string(score);
@@ -127,10 +128,15 @@ void DinoGame::Draw(float screenWidth, float groundY) {
       obstacle.render();
     }
     DrawText(cstr, 50, 50, 24, BLACK);
-    DrawText(cstr_score, static_cast<int>(screenWidth) - 164, 50, 24, BLACK);
+    if (cameraPreviewVisible) {
+      DrawText(cstr_score, 50, 82, 24, BLACK);
+    } else {
+      DrawText(cstr_score, static_cast<int>(screenWidth) - 164, 50, 24, BLACK);
+    }
     break;
 
   case ScreenState::GameOver:
+
     DrawText("Game Over", 40, 40, 50, BLACK);
     DrawText(cstr_score, 40, 105, 24, BLACK);
     DrawText("Press Enter to restart", 40, 140, 24, BLACK);

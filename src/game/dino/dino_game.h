@@ -28,5 +28,5 @@ private:
 public:
   void Update(float dt, bool enterPressed, bool jumpPressed, float screenWidth,
               float groundY, bool blinkDetected);
-  void Draw(float screenWidth, float groundY);
+  void Draw(float screenWidth, float groundY, bool cameraPreviewVisible = false);
 };

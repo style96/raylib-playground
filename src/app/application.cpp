@@ -1,15 +1,19 @@
 #include "application.h"
+#include "../input/smartspectra_source.h"
 #include "../rendering/blink_animation.h"
 #include "../rendering/blink_overlay.h"
+#include <algorithm>
 
 using namespace windowConfig;
 Application::Application(BlinkSource &blinkSource)
     : blinkSource_(blinkSource) {}
 
-void Application::Run() {
+void Application::Run(SmartSpectraSource *cameraSource) {
   InitWindow(windowConfig::width, windowConfig::height, windowConfig::title);
   SetTargetFPS(windowConfig::targetFPS);
   BlinkAnimation blinkAnimation;
+  SmartSpectraSource::PreviewFrame previewFrame;
+  Texture2D previewTexture{};
   while (!WindowShouldClose()) {
     const float dt = GetFrameTime();
     const float screenWidth = static_cast<float>(GetScreenWidth());
@@ -24,12 +28,42 @@ void Application::Run() {
                  blinkDetected);
     blinkAnimation.Update(dt, blinkDetected);
 
+    if (cameraSource && cameraSource->TakePreviewFrame(previewFrame)) {
+      if (previewTexture.id != 0 && previewTexture.width == previewFrame.width &&
+          previewTexture.height == previewFrame.height) {
+        UpdateTexture(previewTexture, previewFrame.rgb.data());
+      } else {
+        if (previewTexture.id != 0) {
+          UnloadTexture(previewTexture);
+        }
+        const Image image{previewFrame.rgb.data(), previewFrame.width,
+                          previewFrame.height, 1, PIXELFORMAT_UNCOMPRESSED_R8G8B8};
+        previewTexture = LoadTextureFromImage(image);
+        if (previewTexture.id != 0) {
+          SetTextureFilter(previewTexture, TEXTURE_FILTER_BILINEAR);
+        }
+      }
+    }
+
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
-    game_.Draw(screenWidth, groundY);
+    game_.Draw(screenWidth, groundY, previewTexture.id != 0);
+    if (previewTexture.id != 0) {
+      constexpr float margin = 16.0f;
+      const float width = static_cast<float>(previewTexture.width);
+      const float height = static_cast<float>(previewTexture.height);
+      const float scale = std::min(240.0f / width, 180.0f / height);
+      DrawTexturePro(previewTexture, {0.0f, 0.0f, width, height},
+                     {screenWidth - margin - width * scale, margin,
+                      width * scale, height * scale},
+                     {}, 0.0f, WHITE);
+    }
     DrawBlinkOverlay(blinkAnimation.Closure());
     EndDrawing();
+  }
+  if (previewTexture.id != 0) {
+    UnloadTexture(previewTexture);
   }
   CloseWindow();
 }
