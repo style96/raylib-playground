@@ -12,6 +12,7 @@ private:
   void StartRound(float groundY);
   void UpdateObstacles(float dt, float screenWidth, float groundY);
   bool CheckCollision();
+  bool CheckDinoCollision();
   void AdjustDifficulty(int delta);
   ScreenState state_ = ScreenState::Menu;
   Dino dino_;
@@ -33,4 +34,6 @@ public:
   void drawWorld(float screenWidth, float groundY);
   void drawHud() const;
   void drawGameOverOverlay(float screenWidth, float screenHeight) const;
+  void LoadAssets();
+  void UnloadAssets();
 };

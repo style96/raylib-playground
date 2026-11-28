@@ -5,11 +5,14 @@
 #include <algorithm>
 
 using namespace windowConfig;
+void Application::LoadAssets() { game_.LoadAssets(); }
+void Application::UnloadAssets() { game_.UnloadAssets(); }
 Application::Application(BlinkSource &blinkSource)
     : blinkSource_(blinkSource) {}
 
 void Application::Run(SmartSpectraSource *cameraSource) {
   InitWindow(windowConfig::width, windowConfig::height, windowConfig::title);
+  LoadAssets();
   SetTargetFPS(windowConfig::targetFPS);
   BlinkAnimation blinkAnimation;
   SmartSpectraSource::PreviewFrame previewFrame;
@@ -69,5 +72,6 @@ void Application::Run(SmartSpectraSource *cameraSource) {
   if (previewTexture.id != 0) {
     UnloadTexture(previewTexture);
   }
+  UnloadAssets();
   CloseWindow();
 }

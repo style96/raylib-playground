@@ -1,9 +1,49 @@
 #include "Dino.h"
+#include <iostream>
 
-void Dino::render() { DrawRectangleRec(player, color); }
+void Dino::LoadDinoTexture() {
+  if (texture.id == 0) {
+    Image image = LoadImage("assets/images/dino0.png");
+
+    if (image.data != NULL) {
+      alphaMask.resize(image.height * image.width);
+      scale = 1;
+
+      texture = LoadTextureFromImage(image);
+      for (int y = 0; y < image.height; y++) {
+        for (int x = 0; x < image.width; x++) {
+          Color pixel = GetImageColor(image, x, y);
+          alphaMask[y * image.width + x] = pixel.a > 0;
+        }
+      }
+      // for (const auto &pixel : alphaMask) {
+      //   std::cout << static_cast<int>(pixel);
+      // }
+
+      UnloadImage(image);
+    }
+  }
+}
+void Dino::UnloadDinoTexture() {
+  if (texture.id != 0) {
+    UnloadTexture(texture);
+  }
+}
+
+const std::vector<std::uint8_t> &Dino::GetAlphaMask() const {
+  return alphaMask;
+}
+
+void Dino::render() {
+  DrawTextureEx(texture, getPosition(), 0.0f, 1.0f, WHITE);
+
+  DrawRectangleLinesEx(player, 2.0f, LIME);
+}
 
 void Dino::Reset(float groundY) {
-  player = Rectangle{100.0f, groundY - 150.0f, 120.0f, 150.0f};
+  const float width = texture.width * scale;
+  const float height = texture.height * scale;
+  player = Rectangle{100.0f, groundY - height, width, height};
   velocityY = 0.0f;
 }
 void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
@@ -27,3 +67,9 @@ void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
 Vector2 Dino::getPosition() { return Vector2{player.x, player.y}; }
 
 Vector2 Dino::getSize() { return Vector2{player.width, player.height}; }
+
+Dino::~Dino() {
+  if (texture.id != 0) {
+    UnloadTexture(texture);
+  }
+}

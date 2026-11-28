@@ -30,7 +30,7 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
         elapsedSecondsEyesOpen = 0.0f;
       }
     }
-    if (CheckCollision()) {
+    if (CheckDinoCollision()) {
       state_ = ScreenState::GameOver;
     }
     if (elapsedSeconds >= 0.5f) {
@@ -107,9 +107,44 @@ bool DinoGame::CheckCollision() {
   return false;
 }
 
+bool DinoGame::CheckDinoCollision() {
+  const Vector2 playerPosition = dino_.getPosition();
+  const Vector2 playerSize = dino_.getSize();
+  const std::vector<std::uint8_t> &aMask = dino_.GetAlphaMask();
+  const Rectangle spriteBounds{playerPosition.x, playerPosition.y, playerSize.x,
+                               playerSize.y};
+  Rectangle collidedRec{};
+  for (auto &obstacle : obstacles_) {
+    const Vector2 position = obstacle.getPosition();
+    const Vector2 size = obstacle.getSize();
+    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
+    if (CheckCollisionRecs(spriteBounds, obstacleBounds)) {
+
+      collidedRec = GetCollisionRec(spriteBounds, obstacleBounds);
+
+      for (size_t i = 0; i < aMask.size(); i++) {
+        if (aMask[i] != 0) {
+          Vector2 realWorld{
+              playerPosition.x + (i % static_cast<int>(playerSize.x)),
+              playerPosition.y + (i / static_cast<int>(playerSize.y))};
+          if (CheckCollisionPointRec(realWorld, collidedRec)) {
+            std::cout << "collided" << realWorld.x << " , " << realWorld.y
+                      << std::endl;
+            return true;
+          }
+        }
+      }
+    }
+  }
+  return false;
+}
+
 void DinoGame::AdjustDifficulty(int delta) {
   difficultyLevel_ = std::clamp(difficultyLevel_ + delta, 1, 3);
 }
+
+void DinoGame::LoadAssets() { dino_.LoadDinoTexture(); }
+void DinoGame::UnloadAssets() { dino_.UnloadDinoTexture(); }
 
 void DinoGame::Draw(float screenWidth, float groundY, float screenHeight) {
   std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
