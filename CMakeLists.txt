@@ -20,6 +20,7 @@ add_executable(raylib_playground src/main.cpp
   src/game/dino/Dino.cpp
   src/game/dino/dino_game.cpp
   src/input/smartspectra_source.cpp
+  src/helpers/collider.cpp
   )
 target_compile_features(raylib_playground PRIVATE cxx_std_20)
 target_link_libraries(raylib_playground PRIVATE SmartSpectra::SDK raylib)

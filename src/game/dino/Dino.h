@@ -1,4 +1,5 @@
 #pragma once
+#include "../../helpers/collider.h"
 #include <raylib.h>
 #include <vector>
 
@@ -12,6 +13,7 @@ private:
   Texture2D texture{0};
   float scale = 0.0f;
   std::vector<std::uint8_t> alphaMask;
+  s_PackedAlphaMask packedMask_{};
 
 public:
   Dino() = default;
@@ -26,4 +28,5 @@ public:
   void LoadDinoTexture();
   void UnloadDinoTexture();
   const std::vector<std::uint8_t> &GetAlphaMask() const;
+  const s_PackedAlphaMask &GetPackedAlphaMask() const;
 };

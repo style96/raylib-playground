@@ -1,7 +1,10 @@
 #include "dino_game.h"
+#include "../../helpers/collider.h"
 #include "../../helpers/helper.h"
 #include <algorithm>
+#include <chrono>
 #include <iostream>
+#include <limits>
 #include <string>
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
@@ -110,33 +113,13 @@ bool DinoGame::CheckCollision() {
 bool DinoGame::CheckDinoCollision() {
   const Vector2 playerPosition = dino_.getPosition();
   const Vector2 playerSize = dino_.getSize();
-  const std::vector<std::uint8_t> &aMask = dino_.GetAlphaMask();
-  const Rectangle spriteBounds{playerPosition.x, playerPosition.y, playerSize.x,
-                               playerSize.y};
-  Rectangle collidedRec{};
-  for (auto &obstacle : obstacles_) {
-    const Vector2 position = obstacle.getPosition();
-    const Vector2 size = obstacle.getSize();
-    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
-    if (CheckCollisionRecs(spriteBounds, obstacleBounds)) {
+  bool ret = false;
+  ret = isDinoAndObstacleCollidedPacked(playerPosition, playerSize,
+                                        dino_.GetPackedAlphaMask(), obstacles_);
 
-      collidedRec = GetCollisionRec(spriteBounds, obstacleBounds);
-
-      for (size_t i = 0; i < aMask.size(); i++) {
-        if (aMask[i] != 0) {
-          Vector2 realWorld{
-              playerPosition.x + (i % static_cast<int>(playerSize.x)),
-              playerPosition.y + (i / static_cast<int>(playerSize.y))};
-          if (CheckCollisionPointRec(realWorld, collidedRec)) {
-            std::cout << "collided" << realWorld.x << " , " << realWorld.y
-                      << std::endl;
-            return true;
-          }
-        }
-      }
-    }
-  }
-  return false;
+  // ret = isDinoAndObstacleCollided(playerPosition, playerSize,
+  //                                 dino_.GetAlphaMask(), obstacles_);
+  return ret;
 }
 
 void DinoGame::AdjustDifficulty(int delta) {
@@ -197,7 +180,6 @@ void DinoGame::drawGameOverOverlay(float screenWidth,
   int titleWidth = MeasureText("Game Over", titleFontSize);
   DrawText("Game Over", (screenWidth - titleWidth) / 2, screenHeight / 2 - 50,
            titleFontSize, BLACK);
-
   int subFontSize = 24;
   int subWidth = MeasureText("Press Enter to restart", subFontSize);
   DrawText("Press Enter to restart", (screenWidth - subWidth) / 2,

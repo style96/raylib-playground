@@ -21,6 +21,6 @@ void Obstacle::render() { DrawRectangleRec(rect, BLACK); }
 
 bool Obstacle::isActive() const { return active; }
 
-Vector2 Obstacle::getPosition() { return Vector2{rect.x, rect.y}; }
+Vector2 Obstacle::getPosition() const { return Vector2{rect.x, rect.y}; }
 
-Vector2 Obstacle::getSize() { return Vector2{rect.width, rect.height}; }
+Vector2 Obstacle::getSize() const { return Vector2{rect.width, rect.height}; }

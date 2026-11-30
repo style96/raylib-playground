@@ -16,9 +16,7 @@ void Dino::LoadDinoTexture() {
           alphaMask[y * image.width + x] = pixel.a > 0;
         }
       }
-      // for (const auto &pixel : alphaMask) {
-      //   std::cout << static_cast<int>(pixel);
-      // }
+      packedMask_ = CreatePackedAlphaMask(alphaMask, image.width, image.height);
 
       UnloadImage(image);
     }
@@ -34,10 +32,11 @@ const std::vector<std::uint8_t> &Dino::GetAlphaMask() const {
   return alphaMask;
 }
 
+const s_PackedAlphaMask &Dino::GetPackedAlphaMask() const {
+  return packedMask_;
+}
 void Dino::render() {
   DrawTextureEx(texture, getPosition(), 0.0f, 1.0f, WHITE);
-
-  DrawRectangleLinesEx(player, 2.0f, LIME);
 }
 
 void Dino::Reset(float groundY) {
@@ -53,7 +52,7 @@ void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
     velocityY = -jumpSpeed;
   }
   if (downPressed) {
-    gravity = 30000.0f;
+    gravity = 20000.0f;
   }
   player.y += velocityY * dt + 0.5f * gravity * dt * dt;
   velocityY += gravity * dt;

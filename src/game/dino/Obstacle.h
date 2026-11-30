@@ -12,6 +12,6 @@ public:
   void Spawn(float x, float groundY);
   void render();
   bool isActive() const;
-  Vector2 getPosition();
-  Vector2 getSize();
+  Vector2 getPosition() const;
+  Vector2 getSize() const;
 };
