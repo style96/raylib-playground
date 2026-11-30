@@ -1,7 +1,5 @@
 #pragma once
 #include "../game/dino/Obstacle.h"
-#include <cstddef>
-#include <cstdint>
 #include <raylib.h>
 #include <vector>
 

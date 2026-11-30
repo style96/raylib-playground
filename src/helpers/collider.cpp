@@ -73,7 +73,7 @@ s_PackedAlphaMask CreatePackedAlphaMask(const std::vector<std::uint8_t> &aMask,
   mask.wordsPerRow = (static_cast<std::size_t>(width) + 63) / 64;
   mask.data.resize(mask.wordsPerRow * mask.height, 0);
   for (int y = 0; y < height; ++y) {
-    const std::size_t pixelRow = static_cast<std::size_t>(y) * width;
+    const size_t pixelRow = y * width;
     const size_t wordRow = y * mask.wordsPerRow;
     for (int x = 0; x < width; ++x) {
       if (aMask[pixelRow + x] == 0) {
@@ -98,26 +98,11 @@ bool CheckPackedIntersection(const s_PackedAlphaMask &mask, const int startX,
   const std::size_t lastWord = (endX - 1) / 64;
   const std::uint64_t firstMask = ALL_BITS << (startX % 64);
   const std::uint64_t lastMask = ALL_BITS >> (63 - ((endX - 1) % 64));
-  const auto *row = mask.data.data() + startY * mask.wordsPerRow;
   if (firstWord == lastWord) {
     const std::uint64_t intersectionMask = firstMask & lastMask;
-    if ((row[firstWord] & intersectionMask) != 0) {
-      return true;
-    }
-    row += mask.wordsPerRow;
-    int rows = endY - startY - 1;
-
-    if (mask.wordsPerRow == 1) {
-      // One word per row: merge four contiguous rows before testing.
-      for (; rows >= 4; rows -= 4, row += 4) {
-        const std::uint64_t occupied = row[0] | row[1] | row[2] | row[3];
-        if ((occupied & intersectionMask) != 0) {
-          return true;
-        }
-      }
-    }
-    for (; rows > 0; --rows, row += mask.wordsPerRow) {
-      if ((row[firstWord] & intersectionMask) != 0) {
+    for (int y = startY; y < endY; ++y) {
+      const std::size_t index = y * mask.wordsPerRow + firstWord;
+      if ((mask.data[index] & intersectionMask) != 0) {
         return true;
       }
     }
@@ -125,19 +110,25 @@ bool CheckPackedIntersection(const s_PackedAlphaMask &mask, const int startX,
   }
 
   // Intersection spans multiple words.
-  for (int y = startY; y < endY; ++y, row += mask.wordsPerRow) {
-    const std::uint64_t edgeBits =
-        (row[firstWord] & firstMask) | (row[lastWord] & lastMask);
-    if (edgeBits != 0) {
+  for (int y = startY; y < endY; ++y) {
+    const std::size_t rowOffset = y * mask.wordsPerRow;
+
+    // first spatial word
+    if ((mask.data[rowOffset + firstWord] & firstMask) != 0) {
       return true;
     }
 
     // Fully covered words.
     for (std::size_t word = firstWord + 1; word < lastWord; ++word) {
 
-      if (row[word] != 0) {
+      if (mask.data[rowOffset + word] != 0) {
         return true;
       }
+    }
+
+    // Last partial word.
+    if ((mask.data[rowOffset + lastWord] & lastMask) != 0) {
+      return true;
     }
   }
   return false;
@@ -153,34 +144,28 @@ bool isDinoAndObstacleCollidedPacked(const Vector2 playerPosition,
     return false;
   }
 
-  const float spriteRight = playerPosition.x + playerSize.x;
-  const float spriteBottom = playerPosition.y + playerSize.y;
+  const Rectangle spriteBounds{playerPosition.x, playerPosition.y, playerSize.x,
+                               playerSize.y};
+
+  const float scaleX = mask.width / spriteBounds.width;
+  const float scaleY = mask.height / spriteBounds.height;
 
   for (const auto &obstacle : obstacles_) {
-    const Rectangle bounds = obstacle.getBounds();
-    const float obstacleRight = bounds.x + bounds.width;
-    if (spriteRight <= bounds.x || obstacleRight <= playerPosition.x) {
-      continue;
-    }
-    const float obstacleBottom = bounds.y + bounds.height;
-    if (spriteBottom <= bounds.y || obstacleBottom <= playerPosition.y) {
+
+    const Vector2 position = obstacle.getPosition();
+    const Vector2 size = obstacle.getSize();
+
+    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
+
+    // Broad-phase collision detection.
+    if (!CheckCollisionRecs(spriteBounds, obstacleBounds)) {
       continue;
     }
 
-    const float left = std::max(playerPosition.x, bounds.x);
-    const float top = std::max(playerPosition.y, bounds.y);
-    const float right = std::min(spriteRight, obstacleRight);
-    const float bottom = std::min(spriteBottom, obstacleBottom);
-    if (!(left < right && top < bottom)) {
-      continue;
-    }
-
-    const float scaleX = mask.width / playerSize.x;
-    const float scaleY = mask.height / playerSize.y;
-    const float localX = left - playerPosition.x;
-    const float localY = top - playerPosition.y;
-    const float overlapWidth = right - left;
-    const float overlapHeight = bottom - top;
+    const Rectangle intersection =
+        GetCollisionRec(spriteBounds, obstacleBounds);
+    const float localX = intersection.x - spriteBounds.x;
+    const float localY = intersection.y - spriteBounds.y;
 
     const int startX = std::clamp(static_cast<int>(std::floor(localX * scaleX)),
                                   0, mask.width);
@@ -189,11 +174,11 @@ bool isDinoAndObstacleCollidedPacked(const Vector2 playerPosition,
                                   0, mask.height);
 
     const int endX = std::clamp(
-        static_cast<int>(std::ceil((localX + overlapWidth) * scaleX)), 0,
+        static_cast<int>(std::ceil((localX + intersection.width) * scaleX)), 0,
         mask.width);
 
     const int endY = std::clamp(
-        static_cast<int>(std::ceil((localY + overlapHeight) * scaleY)), 0,
+        static_cast<int>(std::ceil((localY + intersection.height) * scaleY)), 0,
         mask.height);
 
     // Narrow-phase collision detection.

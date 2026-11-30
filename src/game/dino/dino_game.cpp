@@ -111,8 +111,15 @@ bool DinoGame::CheckCollision() {
 }
 
 bool DinoGame::CheckDinoCollision() {
-  return isDinoAndObstacleCollidedPacked(dino_.getPosition(), dino_.getSize(),
-                                         dino_.GetPackedAlphaMask(), obstacles_);
+  const Vector2 playerPosition = dino_.getPosition();
+  const Vector2 playerSize = dino_.getSize();
+  bool ret = false;
+  ret = isDinoAndObstacleCollidedPacked(playerPosition, playerSize,
+                                        dino_.GetPackedAlphaMask(), obstacles_);
+
+  // ret = isDinoAndObstacleCollided(playerPosition, playerSize,
+  //                                 dino_.GetAlphaMask(), obstacles_);
+  return ret;
 }
 
 void DinoGame::AdjustDifficulty(int delta) {
