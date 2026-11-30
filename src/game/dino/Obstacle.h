@@ -12,6 +12,7 @@ public:
   void Spawn(float x, float groundY);
   void render();
   bool isActive() const;
+  Rectangle getBounds() const { return rect; }
   Vector2 getPosition() const;
   Vector2 getSize() const;
 };
