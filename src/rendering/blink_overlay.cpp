@@ -2,7 +2,7 @@
 
 #include "raylib.h"
 
-void DrawBlinkOverlay(float closure) {
+void DrawBlinkOverlay(float closure, int logicalWidth, int logicalHeight) {
   constexpr float fullyOpen = 0.0f;
   constexpr float fullyClosed = 1.0f;
 
@@ -19,30 +19,27 @@ void DrawBlinkOverlay(float closure) {
     return;
   }
 
-  const int screenWidth = GetScreenWidth();
-  const int screenHeight = GetScreenHeight();
-
   if (closure >= fullyClosed) {
-    DrawRectangle(screenLeft, screenTop, screenWidth, screenHeight, BLACK);
+    DrawRectangle(screenLeft, screenTop, logicalWidth, logicalHeight, BLACK);
     return;
   }
-  const int meetingY = screenHeight * lidMeetingHeightPercent / percentScale;
-  const int centerX = static_cast<int>(screenWidth * horizontalCenterRatio);
+  const int meetingY = logicalHeight * lidMeetingHeightPercent / percentScale;
+  const int centerX = static_cast<int>(logicalWidth * horizontalCenterRatio);
 
   const int upperLidHeight = static_cast<int>(meetingY * closure);
   const int lowerLidHeight =
-      static_cast<int>((screenHeight - meetingY) * closure);
-  const int lowerLidTopY = screenHeight - lowerLidHeight;
+      static_cast<int>((logicalHeight - meetingY) * closure);
+  const int lowerLidTopY = logicalHeight - lowerLidHeight;
 
   // The curve peaks at half closure and flattens at both ends.
   const float openness = fullyClosed - closure;
   const float curveStrength = closure * openness;
-  const float curveRadiusX = screenWidth * curveRadiusToWidthRatio;
+  const float curveRadiusX = logicalWidth * curveRadiusToWidthRatio;
   const float curveRadiusY =
-      screenHeight * curveRadiusToHeightRatio * curveStrength;
+      logicalHeight * curveRadiusToHeightRatio * curveStrength;
 
-  DrawRectangle(screenLeft, screenTop, screenWidth, upperLidHeight, BLACK);
-  DrawRectangle(screenLeft, lowerLidTopY, screenWidth, lowerLidHeight, BLACK);
+  DrawRectangle(screenLeft, screenTop, logicalWidth, upperLidHeight, BLACK);
+  DrawRectangle(screenLeft, lowerLidTopY, logicalWidth, lowerLidHeight, BLACK);
 
   DrawEllipse(centerX, upperLidHeight, curveRadiusX, curveRadiusY, BLACK);
   DrawEllipse(centerX, lowerLidTopY, curveRadiusX, curveRadiusY, BLACK);
