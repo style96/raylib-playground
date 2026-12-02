@@ -1,49 +1,30 @@
 #include "Dino.h"
+#include "../../core/collider.h"
 #include <iostream>
-
-void Dino::LoadDinoTexture() {
-  if (texture.id == 0) {
-    Image image = LoadImage("assets/images/dino0.png");
-
-    if (image.data != NULL) {
-      alphaMask.resize(image.height * image.width);
-      scale = 1;
-
-      texture = LoadTextureFromImage(image);
-      for (int y = 0; y < image.height; y++) {
-        for (int x = 0; x < image.width; x++) {
-          Color pixel = GetImageColor(image, x, y);
-          alphaMask[y * image.width + x] = pixel.a > 0;
-        }
-      }
-      packedMask_ = CreatePackedAlphaMask(alphaMask, image.width, image.height);
-
-      UnloadImage(image);
-    }
-  }
-}
-void Dino::UnloadDinoTexture() {
-  if (texture.id != 0) {
-    UnloadTexture(texture);
-  }
-}
 
 const std::vector<std::uint8_t> &Dino::GetAlphaMask() const {
   return alphaMask;
 }
 
-const s_PackedAlphaMask &Dino::GetPackedAlphaMask() const {
-  return packedMask_;
-}
-void Dino::render() {
-  DrawTextureEx(texture, getPosition(), 0.0f, 1.0f, WHITE);
+void Dino::SetSpriteData(playground::Vec2 worldSize,
+                         const std::vector<std::uint8_t> &mask) {
+  worldSize_ = worldSize;
+  alphaMask = mask;
 }
 
-void Dino::Reset(float groundY) {
-  const float width = texture.width * scale;
-  const float height = texture.height * scale;
-  player = Rectangle{100.0f, groundY - height, width, height};
+// const s_PackedAlphaMask &Dino::GetPackedAlphaMask() const {
+//   return packedMask_;
+// }
+
+bool Dino::Reset(float groundY) {
+  playground::Rect bounds{100.0f, groundY - worldSize_.y, worldSize_.x,
+                          worldSize_.y};
+  if (!playground::IsValidCollider({bounds, alphaMask})) {
+    return false;
+  }
+  player = bounds;
   velocityY = 0.0f;
+  return true;
 }
 void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
   const float standingY = groundY - player.height;
@@ -63,12 +44,4 @@ void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
   }
 }
 
-Vector2 Dino::getPosition() { return Vector2{player.x, player.y}; }
-
-Vector2 Dino::getSize() { return Vector2{player.width, player.height}; }
-
-Dino::~Dino() {
-  if (texture.id != 0) {
-    UnloadTexture(texture);
-  }
-}
+const playground::Rect Dino::getBounds() const { return player; }
