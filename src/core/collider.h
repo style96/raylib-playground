@@ -8,6 +8,7 @@ namespace playground {
 struct ColliderData {
   Rect bounds;
   const std::vector<std::uint8_t> &alphaMask;
+  Vec2 maskSize{}; // Defaults to one mask pixel per world unit.
 };
 bool IsValidCollider(const ColliderData &collider);
 bool CheckCollision(const ColliderData &a, const ColliderData &b);

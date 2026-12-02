@@ -46,6 +46,22 @@ int TestFractionalOverlap() {
                          true, "Obstacle partially overlaps the opaque pixel");
 }
 
+int TestScaledMasks() {
+  const std::vector<std::uint8_t> dinoMask{0, 0, 0, 1};
+  const std::vector<std::uint8_t> opaque{1};
+  const ColliderData dino{{0, 0, 4, 4}, dinoMask, {2, 2}};
+  const ColliderData touching{{1, 2, 1, 1}, opaque};
+  const ColliderData overlapping{{2, 2, 0.5f, 0.5f}, opaque, {1, 1}};
+
+  const int edge = ExpectCollision(dino, touching, false,
+                                  "Scaled opaque pixel shares only an edge");
+  const int overlap =
+      ExpectCollision(dino, overlapping, true, "Scaled opaque pixels overlap");
+  const int reversed =
+      ExpectCollision(overlapping, dino, true, "Scaled collision is symmetric");
+  return edge || overlap || reversed;
+}
+
 int TestInvalidMask() {
   const std::vector<std::uint8_t> emptyMask{};
   const std::vector<std::uint8_t> shortMask{1};
@@ -79,7 +95,9 @@ int main(int argc, char *argv[]) {
     return TestTransparentOverlap();
   }
   if (testCase == "fractional") {
-    return TestFractionalOverlap();
+    const int fractional = TestFractionalOverlap();
+    const int scaled = TestScaledMasks();
+    return fractional || scaled;
   }
   if (testCase == "invalid_mask") {
     return TestInvalidMask();

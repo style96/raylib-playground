@@ -60,6 +60,33 @@ int TestAlphaMaskEmpty() {
   }
   return 0;
 }
+
+int TestScaledDinoAndScoreTiming() {
+  DinoGame game;
+  game.SetDinoSpriteData({2.0f, 2.0f}, {1, 1, 1, 1}, 1.5f);
+  constexpr float worldWidth = 1280.0f;
+  constexpr float groundY = 300.0f;
+  game.Update(0.0f, true, false, worldWidth, groundY, false, false);
+
+  const auto bounds = game.GetDinoBounds();
+  if (game.GetScreenState() != ScreenState::Playing || bounds.width != 3.0f ||
+      bounds.height != 3.0f || bounds.y != groundY - bounds.height) {
+    std::cerr << "Expected scaled Dino to start on the ground\n";
+    return 1;
+  }
+
+  game.Update(1.25f, false, false, worldWidth, groundY, false, false);
+  if (game.GetScore() != 2) {
+    std::cerr << "Expected two points from a single long update\n";
+    return 1;
+  }
+  game.Update(0.25f, false, false, worldWidth, groundY, false, false);
+  if (game.GetScore() != 3) {
+    std::cerr << "Expected the remaining time to count in the next update\n";
+    return 1;
+  }
+  return 0;
+}
 } // namespace
 
 int main(int argc, char const *argv[]) {
@@ -71,7 +98,9 @@ int main(int argc, char const *argv[]) {
   const std::string testCase = argv[1];
 
   if (testCase == "screen_state_is_playing") {
-    return TestIsStatePlaying();
+    const int defaultRound = TestIsStatePlaying();
+    const int scaledRound = TestScaledDinoAndScoreTiming();
+    return defaultRound || scaledRound;
   }
   if (testCase == "alpha_mask_is_empty") {
     return TestAlphaMaskEmpty();

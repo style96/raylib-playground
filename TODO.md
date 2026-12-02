@@ -1,44 +1,44 @@
-# Raylib Playground — Yapılacaklar
+# Raylib Playground TODO
 
-- [ ] SmartSpectra kamera takibini 8 saniyelik zorluk kuralına bağla. `Poll()` göz kırpma olayını bildiriyor. `SmartSpectraSource` üzerinden geçerli göz takibi durumunu da `Application` aracılığıyla `DinoGame`'e ilet. Yüz veya göz takibi kaybolduğunda sayacı sıfırla. Takip geri geldiğinde süreyi baştan say ve zorluğu ancak gözlerin açık olduğu kesintisiz 8 saniye sonunda azalt.
+- [ ] Use SmartSpectra camera tracking in the eight-second difficulty rule. `Poll()` reports blink events. Pass eye-tracking validity from `SmartSpectraSource` to `DinoGame` through `Application`. Reset the timer when face or eye tracking is lost. After tracking resumes, decrease difficulty only after eight uninterrupted seconds with eyes open.
 
 
 # ESP32 Migration
-|        Konu        |                               Önerim                              |
+| Topic | Recommendation |
 |:------------------:|:-----------------------------------------------------------------:|
-| Alpha mask         | Packed bitmask kullan                                             |
-| Dynamic allocation | Oyun döngüsü içerisinde azalt                                     |
-| std::vector        | Gerektiğinde reserve() kullan                                     |
-| Obstacle sayısı    | Üst sınır belirle                                                 |
-| PNG dosyaları      | Önceden dönüştürülmüş sprite verilerini değerlendir               |
-| Renk formatı       | RGB565 formatını değerlendir                                      |
-| Floating point     | Başlangıçta koru, ölçüm sonucuna göre optimize et                 |
-| Rendering          | Full-screen redraw yerine dirty rectangle yaklaşımını değerlendir |
-| Logging            | Kapatılabilir hale getir                                          |
-| Resolution         | Sabit Raylib pencere boyutuna bağımlı olma                        |
+| Alpha mask | Use a packed bitmask. |
+| Dynamic allocation | Reduce allocations in the game loop. |
+| std::vector | Use `reserve()` where appropriate. |
+| Obstacle count | Set an upper limit. |
+| PNG files | Evaluate preprocessed sprite data. |
+| Color format | Evaluate RGB565. |
+| Floating point | Keep floating point initially and optimize based on measurements. |
+| Rendering | Evaluate dirty rectangles for partial redraws. |
+| Logging | Make logging configurable. |
+| Resolution | Support different display sizes independently of the Raylib window. |
 
 Refactoring roadmap
 
 - [ ]  Math Types
-Kendi Vec2 ve Rect tiplerini oluştur.
+Define custom Vec2 and Rect types.
 - [ ]  Collision Decoupling
-Obstacle ve Raylib bağımlılıklarını kaldır.
+Remove the Obstacle and Raylib dependencies.
 - [ ]  Unit Tests
-Raylib olmadan collision testlerini çalıştır.
+Run collision tests without Raylib.
 - [ ]  Renderer Abstraction
-IRenderer interface'ini oluştur.
+Define the IRenderer interface.
 - [ ]  Asset Management
-Texture ownership'i platform katmanına taşı.
+Move texture ownership to the platform layer.
 - [ ]  Input Abstraction
-Keyboard, SmartSpectra ve GPIO input'larını ayır.
+Separate keyboard, SmartSpectra, and GPIO input implementations.
 - [ ]  Game Loop
-Update ve Render işlemlerini platformdan ayır.
+Separate game updates and rendering from platform lifecycle management.
 - [ ]  Build System
-Core ve platform target'larını ayır.
+Separate core and platform targets.
 - [ ]  Headless Test
-Raylib olmadan game logic'i derle ve test et.
+Build and test the game logic without Raylib.
 - [ ]  ESP32 Port
-AdafruitRenderer implementasyonunu geliştir.
+Implement AdafruitRenderer.
 
 # Architecture Example
 
@@ -46,42 +46,42 @@ AdafruitRenderer implementasyonunu geliştir.
 
 # How to use codex as Tech Lead
 
-- Genel ilerleme kontrolü
+- Overall progress review
 
 Review my latest changes against the refactoring roadmap. Do not modify any files.
 
 
 
-- Son değişiklikleri inceleme
+- Review recent changes
 
 Review my uncommitted changes. Identify architectural issues, potential regressions, and unnecessary dependencies.
 
 
 
-- Sıradaki geliştirme
+- Next development task
 
 Based on the current roadmap status, recommend my next refactoring task. Explain the reasoning without implementing it.
 
 
 
-- Bağımlılık analizi
+- Dependency analysis
 
 Perform a read-only dependency analysis. Identify direct and transitive Raylib dependencies in the game core.
 
 
 
-- Embedded uyumluluk kontrolü
+- Embedded compatibility review
 
 Review the current implementation from an embedded systems perspective, specifically for future ESP32 portability.
 
 
 
-- Mimari karar değerlendirmesi
+- Architectural decision review
 
 Challenge my latest architectural decisions. Compare alternative approaches and explain their trade-offs.
 
 
 
-- Faz tamamlama kontrolü
+- Phase completion review
 
 Verify whether the current roadmap phase is actually completed. Identify missing requirements and acceptance criteria.

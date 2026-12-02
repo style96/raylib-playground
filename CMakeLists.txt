@@ -3,7 +3,7 @@ project(RaylibPlayground LANGUAGES C CXX)
 
 option(PLAYGROUND_ENABLE_SMARTSPECTRA "Enable SmartSpectra camera input" OFF)
 option(PLAYGROUND_BUILD_DESKTOP "Build the Raylib desktop application" ON)
-include(CTest) # BUILD_TESTING seçeneğini oluşturur. Varsayılanı ON.
+include(CTest) # Defines the BUILD_TESTING option, enabled by default.
 
 add_library(playground_helpers STATIC src/helpers/helper.cpp)
 add_library(playground_collider STATIC src/core/collider.cpp)

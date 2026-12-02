@@ -32,6 +32,6 @@ private:
   PreviewFrame previewFrame_;
   bool previewReady_{false};
 
-  // SDK oturumu kapanırken callback'in kullandığı üyeler hâlâ geçerli.
+  // Callback state must outlive the SDK session.
   std::optional<presage::smartspectra::SmartSpectra> sdkSession;
 };

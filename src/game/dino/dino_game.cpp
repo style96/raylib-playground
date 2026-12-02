@@ -2,6 +2,25 @@
 #include "../../core/collider.h"
 #include "../../helpers/helper.h"
 #include <algorithm>
+#include <cmath>
+#include <iterator>
+#include <limits>
+
+namespace {
+constexpr double scoreIntervalSeconds = 0.5;
+constexpr float difficultyDecreaseIntervalSeconds = 8.0f;
+
+struct SpawnIntervalRange {
+  float minSeconds;
+  float maxSeconds;
+};
+
+constexpr SpawnIntervalRange spawnIntervals[] = {
+    {0.9f, 1.6f},
+    {0.8f, 1.4f},
+    {0.6f, 1.1f},
+};
+} // namespace
 
 const std::vector<Obstacle> &DinoGame::GetObstacles() const {
   return obstacles_;
@@ -18,8 +37,12 @@ const playground::Rect DinoGame::GetDinoBounds() const {
 }
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
-                      float screenWidth, float groundY, bool blinkDetected,
+                      float worldWidth, float groundY, bool blinkDetected,
                       bool downPressed) {
+  if (!std::isfinite(dt) || dt < 0.0f) {
+    return;
+  }
+
   switch (state_) {
   case ScreenState::Menu:
   case ScreenState::GameOver:
@@ -30,15 +53,14 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
 
   case ScreenState::Playing:
     dino_.update(dt, jumpPressed, groundY, downPressed);
-    UpdateObstacles(dt, screenWidth, groundY);
-    elapsedSeconds += dt;
+    UpdateObstacles(dt, worldWidth, groundY);
+    scoreElapsedSeconds_ += dt;
     if (blinkDetected) {
       AdjustDifficulty(+1);
       elapsedSecondsEyesOpen = 0.0f;
     } else {
       elapsedSecondsEyesOpen += dt;
-      if (elapsedSecondsEyesOpen >= 8.0f) {
-        /*after 8 seconds lower siffuculty */
+      if (elapsedSecondsEyesOpen >= difficultyDecreaseIntervalSeconds) {
         AdjustDifficulty(-1);
         elapsedSecondsEyesOpen = 0.0f;
       }
@@ -46,9 +68,12 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
     if (CheckDinoCollision()) {
       state_ = ScreenState::GameOver;
     }
-    if (elapsedSeconds >= 0.5f) {
-      score++;
-      elapsedSeconds = 0;
+    if (scoreElapsedSeconds_ >= scoreIntervalSeconds) {
+      const double points =
+          std::floor(scoreElapsedSeconds_ / scoreIntervalSeconds);
+      const double remainingPoints = std::numeric_limits<int>::max() - score;
+      score += static_cast<int>(std::min(points, remainingPoints));
+      scoreElapsedSeconds_ -= points * scoreIntervalSeconds;
     }
     break;
   }
@@ -62,14 +87,14 @@ void DinoGame::StartRound(float groundY) {
 
   spawnTimer_ = 0.0f;
   spawnInterval_ = firstSpawnInterval_;
-  difficultyLevel_ = 1;
+  difficultyLevel_ = initialDifficulty;
   score = 0;
-  elapsedSeconds = 0;
+  scoreElapsedSeconds_ = 0.0;
   elapsedSecondsEyesOpen = 0.0f;
   state_ = ScreenState::Playing;
 }
 
-void DinoGame::UpdateObstacles(float dt, float screenWidth, float groundY) {
+void DinoGame::UpdateObstacles(float dt, float worldWidth, float groundY) {
   for (auto &obstacle : obstacles_) {
     obstacle.update(dt);
   }
@@ -82,34 +107,19 @@ void DinoGame::UpdateObstacles(float dt, float screenWidth, float groundY) {
     spawnTimer_ -= spawnInterval_;
 
     auto &obstacle = obstacles_.emplace_back();
-    obstacle.Spawn(screenWidth, groundY);
+    obstacle.Spawn(worldWidth, groundY);
 
-    switch (difficultyLevel_) {
-    case 1:
-      spawnInterval_ = RandFloat(0.9f, 1.6f);
-      break;
-    case 2:
-      spawnInterval_ = RandFloat(0.8f, 1.4f);
-      break;
-
-    case 3:
-      spawnInterval_ = RandFloat(0.6f, 1.1f);
-      break;
-
-    default:
-      spawnInterval_ = RandFloat(0.9f, 1.6f);
-      break;
-    }
+    const auto &range = spawnIntervals[difficultyLevel_ - initialDifficulty];
+    spawnInterval_ = RandFloat(range.minSeconds, range.maxSeconds);
   }
 }
 
 bool DinoGame::CheckDinoCollision() {
-  const playground::ColliderData dinocollider{dino_.getBounds(),
-                                              dino_.GetAlphaMask()};
+  const auto dinoCollider = dino_.GetCollider();
   for (const auto &obstacle : obstacles_) {
     const playground::ColliderData obstacleCollider{obstacle.getBounds(),
                                                     obstacle.GetAlphaMask()};
-    if (playground::CheckCollision(dinocollider, obstacleCollider)) {
+    if (playground::CheckCollision(dinoCollider, obstacleCollider)) {
       return true;
     }
   }
@@ -117,11 +127,14 @@ bool DinoGame::CheckDinoCollision() {
 }
 
 void DinoGame::AdjustDifficulty(int delta) {
-  difficultyLevel_ = std::clamp(difficultyLevel_ + delta, 1, 3);
+  constexpr int maxDifficulty =
+      initialDifficulty + static_cast<int>(std::size(spawnIntervals)) - 1;
+  difficultyLevel_ =
+      std::clamp(difficultyLevel_ + delta, initialDifficulty, maxDifficulty);
 }
 
 void DinoGame::SetDinoSpriteData(playground::Vec2 sourceSize,
-                                 const std::vector<std::uint8_t> &mask) {
-  const playground::Vec2 worldSize = sourceSize;
-  dino_.SetSpriteData(worldSize, mask);
+                                 const std::vector<std::uint8_t> &mask,
+                                 float scale) {
+  dino_.SetSpriteData(sourceSize, mask, scale);
 }

@@ -1,14 +1,20 @@
 #include "Dino.h"
 #include "../../core/collider.h"
-#include <iostream>
 
-const std::vector<std::uint8_t> &Dino::GetAlphaMask() const {
-  return alphaMask;
+namespace {
+constexpr float dinoStartX = 100.0f;
+constexpr float jumpSpeed = 650.0f;
+constexpr float fastFallGravity = 20000.0f;
 }
 
-void Dino::SetSpriteData(playground::Vec2 worldSize,
-                         const std::vector<std::uint8_t> &mask) {
-  worldSize_ = worldSize;
+playground::ColliderData Dino::GetCollider() const {
+  return {player, alphaMask, maskSize_};
+}
+
+void Dino::SetSpriteData(playground::Vec2 sourceSize,
+                         const std::vector<std::uint8_t> &mask, float scale) {
+  maskSize_ = sourceSize;
+  worldSize_ = {sourceSize.x * scale, sourceSize.y * scale};
   alphaMask = mask;
 }
 
@@ -17,13 +23,14 @@ void Dino::SetSpriteData(playground::Vec2 worldSize,
 // }
 
 bool Dino::Reset(float groundY) {
-  playground::Rect bounds{100.0f, groundY - worldSize_.y, worldSize_.x,
+  playground::Rect bounds{dinoStartX, groundY - worldSize_.y, worldSize_.x,
                           worldSize_.y};
-  if (!playground::IsValidCollider({bounds, alphaMask})) {
+  if (!playground::IsValidCollider({bounds, alphaMask, maskSize_})) {
     return false;
   }
   player = bounds;
   velocityY = 0.0f;
+  gravity = normalGravity;
   return true;
 }
 void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
@@ -33,14 +40,14 @@ void Dino::update(float dt, bool jumpPressed, float groundY, bool downPressed) {
     velocityY = -jumpSpeed;
   }
   if (downPressed) {
-    gravity = 20000.0f;
+    gravity = fastFallGravity;
   }
   player.y += velocityY * dt + 0.5f * gravity * dt * dt;
   velocityY += gravity * dt;
   if (player.y >= standingY) {
     player.y = standingY;
     velocityY = 0.0f;
-    gravity = 1800.0f;
+    gravity = normalGravity;
   }
 }
 

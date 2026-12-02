@@ -8,15 +8,16 @@ class DinoRenderer {
 private:
   const DinoAssets &assets_;
   void drawDino(playground::Rect bounds) const;
-
-public:
-  explicit DinoRenderer(const DinoAssets &assets);
-  const void Draw(float screenWidth, float groundY, float screenHeight,
-                  const DinoGame &dinogame);
-  void drawMenu() const;
+  void drawMenu(float fontScale) const;
   void drawWorld(float screenWidth, float groundY,
                  const playground::Rect dinoBounds,
                  const std::vector<Obstacle> &obstacles);
-  void drawHud(const int difficultyLevel, const int score) const;
-  void drawGameOverOverlay(float screenWidth, float screenHeight) const;
+  void drawHud(int difficultyLevel, int score, float fontScale) const;
+  void drawGameOverOverlay(float screenWidth, float screenHeight,
+                           float fontScale) const;
+
+public:
+  explicit DinoRenderer(const DinoAssets &assets);
+  void Draw(float screenWidth, float groundY, float screenHeight,
+            float viewportScale, const DinoGame &game);
 };

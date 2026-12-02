@@ -1,8 +1,24 @@
 #include "dino_renderer.h"
 #include "../../game/dino/Obstacle.h"
 #include "dino_assets.h"
+#include <algorithm>
+#include <cmath>
 #include <raylib.h>
 #include <string>
+
+namespace {
+constexpr float groundLineThickness = 5.0f;
+constexpr int menuInset = 40;
+constexpr int menuFontSize = 32;
+constexpr int hudInset = 50;
+constexpr int hudFontSize = 24;
+constexpr int hudRowGap = 8;
+constexpr int gameOverTitleFontSize = 48;
+constexpr int gameOverPromptFontSize = 24;
+constexpr int gameOverRowGap = 12;
+constexpr float minHudOutputFontSize = 16.0f;
+constexpr float maxUiFontScale = 3.0f;
+} // namespace
 
 void DinoRenderer::drawDino(playground::Rect bounds) const {
   const Texture2D &texture = assets_.GetTexture();
@@ -25,37 +41,40 @@ void DinoRenderer::drawDino(playground::Rect bounds) const {
 
 DinoRenderer::DinoRenderer(const DinoAssets &assets) : assets_(assets) {}
 
-const void DinoRenderer::Draw(float screenWidth, float groundY,
-                              float screenHeight, const DinoGame &dinogame) {
+void DinoRenderer::Draw(float screenWidth, float groundY, float screenHeight,
+                        float viewportScale, const DinoGame &game) {
+  const float outputFontSize = hudFontSize * viewportScale;
+  const float fontScale = std::max(
+      1.0f, minHudOutputFontSize /
+                std::max(outputFontSize, minHudOutputFontSize / maxUiFontScale));
 
-  switch (dinogame.GetScreenState()) {
+  switch (game.GetScreenState()) {
   case ScreenState::Menu:
-    drawMenu();
+    drawMenu(fontScale);
     break;
 
   case ScreenState::Playing:
-    drawWorld(screenWidth, groundY, dinogame.GetDinoBounds(),
-              dinogame.GetObstacles());
-    drawHud(dinogame.GetDifficultyLevel(), dinogame.GetScore());
+    drawWorld(screenWidth, groundY, game.GetDinoBounds(), game.GetObstacles());
+    drawHud(game.GetDifficultyLevel(), game.GetScore(), fontScale);
     break;
 
   case ScreenState::GameOver:
-    drawWorld(screenWidth, groundY, dinogame.GetDinoBounds(),
-              dinogame.GetObstacles());
-    drawHud(dinogame.GetDifficultyLevel(), dinogame.GetScore());
-    drawGameOverOverlay(screenWidth, screenHeight);
+    drawWorld(screenWidth, groundY, game.GetDinoBounds(), game.GetObstacles());
+    drawHud(game.GetDifficultyLevel(), game.GetScore(), fontScale);
+    drawGameOverOverlay(screenWidth, screenHeight, fontScale);
     break;
   }
 }
 
-void DinoRenderer::drawMenu() const {
-  DrawText("Press Enter to start", 40, 40, 32, BLACK);
+void DinoRenderer::drawMenu(float fontScale) const {
+  const int fontSize = static_cast<int>(std::ceil(menuFontSize * fontScale));
+  DrawText("Press Enter to start", menuInset, menuInset, fontSize, BLACK);
 }
 
 void DinoRenderer::drawWorld(float screenWidth, float groundY,
                              const playground::Rect dinoBounds,
                              const std::vector<Obstacle> &obstacles) {
-  DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, 5.0f, BLACK);
+  DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, groundLineThickness, BLACK);
   drawDino(dinoBounds);
 
   for (const auto &obstacle : obstacles) {
@@ -65,24 +84,32 @@ void DinoRenderer::drawWorld(float screenWidth, float groundY,
   }
 }
 
-void DinoRenderer::drawHud(const int difficultyLevel, const int score) const {
-  std::string str = "Difficulty = " + std::to_string(difficultyLevel);
-  const char *cstr = str.c_str();
-  std::string str_score = "Score = " + std::to_string(score);
-  const char *cstr_score = str_score.c_str();
-  DrawText(cstr, 50, 50, 24, BLACK);
-  DrawText(cstr_score, 50, 82, 24, BLACK);
+void DinoRenderer::drawHud(int difficultyLevel, int score, float fontScale) const {
+  const int fontSize = static_cast<int>(std::ceil(hudFontSize * fontScale));
+  const std::string difficultyText =
+      "Difficulty = " + std::to_string(difficultyLevel);
+  const std::string scoreText = "Score = " + std::to_string(score);
+  DrawText(difficultyText.c_str(), hudInset, hudInset, fontSize, BLACK);
+  DrawText(scoreText.c_str(), hudInset, hudInset + fontSize + hudRowGap, fontSize,
+           BLACK);
 }
 
 void DinoRenderer::drawGameOverOverlay(float screenWidth,
-                                       float screenHeight) const {
+                                       float screenHeight,
+                                       float fontScale) const {
+  constexpr char title[] = "Game Over";
+  constexpr char prompt[] = "Press Enter to restart";
+  const int titleSize =
+      static_cast<int>(std::ceil(gameOverTitleFontSize * fontScale));
+  const int promptSize =
+      static_cast<int>(std::ceil(gameOverPromptFontSize * fontScale));
+  const int blockHeight = titleSize + gameOverRowGap + promptSize;
+  const int titleY = static_cast<int>((screenHeight - blockHeight) / 2);
+  const int titleX =
+      static_cast<int>((screenWidth - MeasureText(title, titleSize)) / 2);
+  const int promptX =
+      static_cast<int>((screenWidth - MeasureText(prompt, promptSize)) / 2);
 
-  int titleFontSize = 48;
-  int titleWidth = MeasureText("Game Over", titleFontSize);
-  DrawText("Game Over", (screenWidth - titleWidth) / 2, screenHeight / 2 - 50,
-           titleFontSize, BLACK);
-  int subFontSize = 24;
-  int subWidth = MeasureText("Press Enter to restart", subFontSize);
-  DrawText("Press Enter to restart", (screenWidth - subWidth) / 2,
-           screenHeight / 2 + 10, subFontSize, BLACK);
+  DrawText(title, titleX, titleY, titleSize, BLACK);
+  DrawText(prompt, promptX, titleY + titleSize + gameOverRowGap, promptSize, BLACK);
 }

@@ -3,13 +3,18 @@
 #include <cstdint>
 #include <vector>
 
+namespace playground {
+struct ColliderData;
+}
+
 class Dino {
 private:
+  static constexpr float normalGravity = 1800.0f;
   playground::Rect player{0, 0, 0, 0};
   float velocityY = 0.0f;
-  float gravity = 1800.0f;
-  float jumpSpeed = 650.0f;
+  float gravity = normalGravity;
   std::vector<std::uint8_t> alphaMask;
+  playground::Vec2 maskSize_{};
   playground::Vec2 worldSize_{};
 
 public:
@@ -19,7 +24,7 @@ public:
   bool Reset(float groundY);
   void update(float dt, bool jumpPressed, float groundY, bool downPressed);
   const playground::Rect getBounds() const;
-  const std::vector<std::uint8_t> &GetAlphaMask() const;
-  void SetSpriteData(playground::Vec2 worldSize,
-                     const std::vector<std::uint8_t> &mask);
+  playground::ColliderData GetCollider() const;
+  void SetSpriteData(playground::Vec2 sourceSize,
+                     const std::vector<std::uint8_t> &mask, float scale);
 };

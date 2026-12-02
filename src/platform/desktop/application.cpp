@@ -19,7 +19,8 @@ Application::Application(BlinkSource &blinkSource)
 
 bool Application::Run(SmartSpectraSource *cameraSource) {
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-  InitWindow(windowConfig::width, windowConfig::height, windowConfig::title);
+  InitWindow(windowConfig::initialWindowWidth, windowConfig::initialWindowHeight,
+             windowConfig::title);
   const RenderTexture2D scene =
       LoadRenderTexture(windowConfig::logicalWidth, windowConfig::logicalHeight);
   if (scene.id == 0) {
@@ -27,10 +28,12 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
     CloseWindow();
     return false;
   }
+  SetTextureFilter(scene.texture, TEXTURE_FILTER_BILINEAR);
 
   constexpr float logicalWidth = static_cast<float>(windowConfig::logicalWidth);
   constexpr float logicalHeight = static_cast<float>(windowConfig::logicalHeight);
-  constexpr float groundY = logicalHeight * 0.7f;
+  constexpr float groundHeightRatio = 0.7f;
+  constexpr float groundY = logicalHeight * groundHeightRatio;
   const auto dinoAssetPath = (std::filesystem::path{GetApplicationDirectory()} /
                               "assets" / "images" / "dino0.png")
                                  .string();
@@ -84,18 +87,27 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
           }
         }
 #endif
+        const float windowWidth = static_cast<float>(GetScreenWidth());
+        const float windowHeight = static_cast<float>(GetScreenHeight());
+        const float viewportScale = std::min(windowWidth / logicalWidth,
+                                             windowHeight / logicalHeight);
         BeginTextureMode(scene);
         ClearBackground(RAYWHITE);
-        dinoRenderer.Draw(logicalWidth, groundY, logicalHeight, game_);
+        dinoRenderer.Draw(logicalWidth, groundY, logicalHeight, viewportScale,
+                          game_);
 #ifdef PLAYGROUND_HAS_SMARTSPECTRA
         if (previewTexture.id != 0) {
-          constexpr float margin = 16.0f;
+          constexpr float previewMargin = 16.0f;
+          constexpr float previewMaxWidth = 240.0f;
+          constexpr float previewMaxHeight = 180.0f;
           const float width = static_cast<float>(previewTexture.width);
           const float height = static_cast<float>(previewTexture.height);
-          const float scale = std::min(240.0f / width, 180.0f / height);
+          const float previewScale =
+              std::min(previewMaxWidth / width, previewMaxHeight / height);
           DrawTexturePro(previewTexture, {0.0f, 0.0f, width, height},
-                         {logicalWidth - margin - width * scale, margin,
-                          width * scale, height * scale},
+                         {logicalWidth - previewMargin - width * previewScale,
+                          previewMargin, width * previewScale,
+                          height * previewScale},
                          {}, 0.0f, WHITE);
         }
 #endif
@@ -103,12 +115,8 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
                          windowConfig::logicalHeight);
         EndTextureMode();
 
-        const float windowWidth = static_cast<float>(GetScreenWidth());
-        const float windowHeight = static_cast<float>(GetScreenHeight());
-        const float scale = std::min(windowWidth / logicalWidth,
-                                     windowHeight / logicalHeight);
-        const float viewportWidth = logicalWidth * scale;
-        const float viewportHeight = logicalHeight * scale;
+        const float viewportWidth = logicalWidth * viewportScale;
+        const float viewportHeight = logicalHeight * viewportScale;
         const Rectangle viewport{
             (windowWidth - viewportWidth) * 0.5f,
             (windowHeight - viewportHeight) * 0.5f,
@@ -135,7 +143,7 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
                "Failed to load required Dino asset: %s (working directory: %s)",
                dinoAssetPath.c_str(), GetWorkingDirectory());
     }
-  } // DinoAssets destructor'ı grafik bağlamı açıkken çalışır.
+  } // Destroy DinoAssets while the graphics context is still open.
   UnloadRenderTexture(scene);
   CloseWindow();
   return assetsLoaded;

@@ -13,6 +13,13 @@ struct PixelRange {
   int end; // Exclusive
 };
 
+Vec2 GetMaskSize(const ColliderData &collider) {
+  if (collider.maskSize.x == 0.0f && collider.maskSize.y == 0.0f) {
+    return {collider.bounds.width, collider.bounds.height};
+  }
+  return collider.maskSize;
+}
+
 PixelRange GetPixelRange(double start, double end, int dimension) {
   const double clippedStart = std::max(0.0, start);
   const double clippedEnd = std::min(static_cast<double>(dimension), end);
@@ -28,11 +35,14 @@ PixelRange GetPixelRange(double start, double end, int dimension) {
 
 bool IsValidCollider(const ColliderData &collider) {
   const Rect &bounds = collider.bounds;
-  const double width = bounds.width;
-  const double height = bounds.height;
+  const Vec2 maskSize = GetMaskSize(collider);
+  const double width = maskSize.x;
+  const double height = maskSize.y;
   constexpr double maxDimension = std::numeric_limits<int>::max();
 
   if (!std::isfinite(bounds.x) || !std::isfinite(bounds.y) ||
+      !std::isfinite(bounds.width) || !std::isfinite(bounds.height) ||
+      bounds.width <= 0.0f || bounds.height <= 0.0f ||
       !std::isfinite(width) || !std::isfinite(height) || width < 1.0 ||
       height < 1.0 || width > maxDimension || height > maxDimension ||
       std::trunc(width) != width || std::trunc(height) != height) {
@@ -41,26 +51,38 @@ bool IsValidCollider(const ColliderData &collider) {
 
   const auto maskWidth = static_cast<std::size_t>(width);
   const auto maskHeight = static_cast<std::size_t>(height);
-  const auto maskSize = collider.alphaMask.size();
+  const auto pixelCount = collider.alphaMask.size();
 
-  return maskSize / maskWidth == maskHeight && maskSize % maskWidth == 0;
+  return pixelCount / maskWidth == maskHeight && pixelCount % maskWidth == 0;
 }
 bool CheckCollision(const ColliderData &a, const ColliderData &b) {
   if (!IsValidCollider(a) || !IsValidCollider(b)) {
     return false;
   }
 
-  const int aWidth = static_cast<int>(a.bounds.width);
-  const int aHeight = static_cast<int>(a.bounds.height);
-  const int bWidth = static_cast<int>(b.bounds.width);
-  const int bHeight = static_cast<int>(b.bounds.height);
+  const Vec2 aMaskSize = GetMaskSize(a);
+  const Vec2 bMaskSize = GetMaskSize(b);
+  const int aWidth = static_cast<int>(aMaskSize.x);
+  const int aHeight = static_cast<int>(aMaskSize.y);
+  const int bWidth = static_cast<int>(bMaskSize.x);
+  const int bHeight = static_cast<int>(bMaskSize.y);
+  const double aPixelWidth = static_cast<double>(a.bounds.width) / aWidth;
+  const double aPixelHeight = static_cast<double>(a.bounds.height) / aHeight;
+  const double bPixelWidth = static_cast<double>(b.bounds.width) / bWidth;
+  const double bPixelHeight = static_cast<double>(b.bounds.height) / bHeight;
 
   // Express B's origin relative to A's origin.
   const double offsetX = static_cast<double>(b.bounds.x) - a.bounds.x;
   const double offsetY = static_cast<double>(b.bounds.y) - a.bounds.y;
+  if (offsetX >= a.bounds.width || offsetX + b.bounds.width <= 0.0 ||
+      offsetY >= a.bounds.height || offsetY + b.bounds.height <= 0.0) {
+    return false;
+  }
 
-  const PixelRange aColumns = GetPixelRange(offsetX, offsetX + bWidth, aWidth);
-  const PixelRange aRows = GetPixelRange(offsetY, offsetY + bHeight, aHeight);
+  const PixelRange aColumns = GetPixelRange(
+      offsetX / aPixelWidth, (offsetX + b.bounds.width) / aPixelWidth, aWidth);
+  const PixelRange aRows = GetPixelRange(
+      offsetY / aPixelHeight, (offsetY + b.bounds.height) / aPixelHeight, aHeight);
 
   if (aColumns.begin == aColumns.end || aRows.begin == aRows.end) {
     return false;
@@ -68,16 +90,18 @@ bool CheckCollision(const ColliderData &a, const ColliderData &b) {
 
   for (int ay = aRows.begin; ay < aRows.end; ++ay) {
     const auto aRowOffset = static_cast<std::size_t>(ay) * aWidth;
-    const double bLocalY = ay - offsetY;
-    const PixelRange bRows = GetPixelRange(bLocalY, bLocalY + 1.0, bHeight);
+    const PixelRange bRows = GetPixelRange(
+        (ay * aPixelHeight - offsetY) / bPixelHeight,
+        ((ay + 1.0) * aPixelHeight - offsetY) / bPixelHeight, bHeight);
 
     for (int ax = aColumns.begin; ax < aColumns.end; ++ax) {
       if (a.alphaMask[aRowOffset + ax] == 0) {
         continue;
       }
 
-      const double bLocalX = ax - offsetX;
-      const PixelRange bColumns = GetPixelRange(bLocalX, bLocalX + 1.0, bWidth);
+      const PixelRange bColumns = GetPixelRange(
+          (ax * aPixelWidth - offsetX) / bPixelWidth,
+          ((ax + 1.0) * aPixelWidth - offsetX) / bPixelWidth, bWidth);
 
       for (int by = bRows.begin; by < bRows.end; ++by) {
         const auto bRowOffset = static_cast<std::size_t>(by) * bWidth;
