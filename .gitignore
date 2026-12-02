@@ -5,3 +5,6 @@
 *.pdb
 .env
 .env.*
+/.vs/
+AGENTS.md
+image.png

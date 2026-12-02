@@ -1,13 +1,19 @@
 #include "Obstacle.h"
 #include "../../helpers/helper.h"
+#include <cmath>
 
 void Obstacle::Spawn(float x, float groundY) {
-  const float width = RandFloat(18.0f, 34.0f);
-  const float height = RandFloat(30.0f, 60.0f);
+  const float width = std::round(RandFloat(18.0f, 34.0f));
+  const float height = std::round(RandFloat(30.0f, 60.0f));
 
-  rect = Rectangle{x, groundY - height, width, height};
+  rect = playground::Rect{x, groundY - height, width, height};
+  const auto maskWidth = static_cast<std::size_t>(width);
+  const auto maskHeight = static_cast<std::size_t>(height);
+  alphaMask_.assign(maskWidth * maskHeight, std::uint8_t{1});
   active = true;
 }
+
+Obstacle::~Obstacle() {}
 
 void Obstacle::update(float dt) {
   rect.x -= speed * dt;
@@ -17,10 +23,10 @@ void Obstacle::update(float dt) {
   }
 }
 
-void Obstacle::render() { DrawRectangleRec(rect, BLACK); }
-
 bool Obstacle::isActive() const { return active; }
 
-Vector2 Obstacle::getPosition() const { return Vector2{rect.x, rect.y}; }
+playground::Rect Obstacle::getBounds() const { return rect; }
 
-Vector2 Obstacle::getSize() const { return Vector2{rect.width, rect.height}; }
+const std::vector<std::uint8_t> &Obstacle::GetAlphaMask() const {
+  return alphaMask_;
+}

@@ -1,11 +1,21 @@
 #include "dino_game.h"
-#include "../../helpers/collider.h"
+#include "../../core/collider.h"
 #include "../../helpers/helper.h"
 #include <algorithm>
-#include <chrono>
-#include <iostream>
-#include <limits>
-#include <string>
+
+const std::vector<Obstacle> &DinoGame::GetObstacles() const {
+  return obstacles_;
+}
+
+const ScreenState DinoGame::GetScreenState() const { return state_; }
+
+const int DinoGame::GetDifficultyLevel() const { return difficultyLevel_; }
+
+const int DinoGame::GetScore() const { return score; }
+
+const playground::Rect DinoGame::GetDinoBounds() const {
+  return dino_.getBounds();
+}
 
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
                       float screenWidth, float groundY, bool blinkDetected,
@@ -45,7 +55,9 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
 }
 
 void DinoGame::StartRound(float groundY) {
-  dino_.Reset(groundY);
+  if (!dino_.Reset(groundY)) {
+    return;
+  }
   obstacles_.clear();
 
   spawnTimer_ = 0.0f;
@@ -91,97 +103,25 @@ void DinoGame::UpdateObstacles(float dt, float screenWidth, float groundY) {
   }
 }
 
-bool DinoGame::CheckCollision() {
-  const Vector2 playerPosition = dino_.getPosition();
-  const Vector2 playerSize = dino_.getSize();
-  const Rectangle playerBounds{playerPosition.x, playerPosition.y, playerSize.x,
-                               playerSize.y};
-
-  for (auto &obstacle : obstacles_) {
-    const Vector2 position = obstacle.getPosition();
-    const Vector2 size = obstacle.getSize();
-    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
-
-    if (CheckCollisionRecs(playerBounds, obstacleBounds)) {
+bool DinoGame::CheckDinoCollision() {
+  const playground::ColliderData dinocollider{dino_.getBounds(),
+                                              dino_.GetAlphaMask()};
+  for (const auto &obstacle : obstacles_) {
+    const playground::ColliderData obstacleCollider{obstacle.getBounds(),
+                                                    obstacle.GetAlphaMask()};
+    if (playground::CheckCollision(dinocollider, obstacleCollider)) {
       return true;
     }
   }
-
   return false;
-}
-
-bool DinoGame::CheckDinoCollision() {
-  const Vector2 playerPosition = dino_.getPosition();
-  const Vector2 playerSize = dino_.getSize();
-  bool ret = false;
-  ret = isDinoAndObstacleCollidedPacked(playerPosition, playerSize,
-                                        dino_.GetPackedAlphaMask(), obstacles_);
-
-  // ret = isDinoAndObstacleCollided(playerPosition, playerSize,
-  //                                 dino_.GetAlphaMask(), obstacles_);
-  return ret;
 }
 
 void DinoGame::AdjustDifficulty(int delta) {
   difficultyLevel_ = std::clamp(difficultyLevel_ + delta, 1, 3);
 }
 
-void DinoGame::LoadAssets() { dino_.LoadDinoTexture(); }
-void DinoGame::UnloadAssets() { dino_.UnloadDinoTexture(); }
-
-void DinoGame::Draw(float screenWidth, float groundY, float screenHeight) {
-  std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
-  const char *cstr = str.c_str();
-  std::string str_score = "Score = " + std::to_string(score);
-  const char *cstr_score = str_score.c_str();
-  switch (state_) {
-  case ScreenState::Menu:
-    DrawText("Press Enter to start", 40, 40, 32, BLACK);
-    break;
-
-  case ScreenState::Playing:
-    drawWorld(screenWidth, groundY);
-    drawHud();
-    break;
-
-  case ScreenState::GameOver:
-    drawWorld(screenWidth, groundY);
-    drawHud();
-    drawGameOverOverlay(screenWidth, screenHeight);
-    break;
-  }
-}
-
-void DinoGame::drawMenu() const {
-  DrawText("Press Enter to start", 40, 40, 32, BLACK);
-}
-
-void DinoGame::drawWorld(float screenWidth, float groundY) {
-  DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, 5.0f, BLACK);
-  dino_.render();
-  for (auto &obstacle : obstacles_) {
-    obstacle.render();
-  }
-}
-
-void DinoGame::drawHud() const {
-  std::string str = "Difficulty = " + std::to_string(difficultyLevel_);
-  const char *cstr = str.c_str();
-  std::string str_score = "Score = " + std::to_string(score);
-  const char *cstr_score = str_score.c_str();
-  DrawText(cstr, 50, 50, 24, BLACK);
-  DrawText(cstr_score, 50, 82, 24, BLACK);
-}
-
-void DinoGame::drawGameOverOverlay(float screenWidth,
-                                   float screenHeight) const {
-
-  int titleFontSize = 48;
-  int titleWidth = MeasureText("Game Over", titleFontSize);
-  DrawText("Game Over", (screenWidth - titleWidth) / 2, screenHeight / 2 - 50,
-           titleFontSize, BLACK);
-  int subFontSize = 24;
-  int subWidth = MeasureText("Press Enter to restart", subFontSize);
-  DrawText("Press Enter to restart", (screenWidth - subWidth) / 2,
-           screenHeight / 2 + 10, subFontSize, BLACK);
+void DinoGame::SetDinoSpriteData(playground::Vec2 sourceSize,
+                                 const std::vector<std::uint8_t> &mask) {
+  const playground::Vec2 worldSize = sourceSize;
+  dino_.SetSpriteData(worldSize, mask);
 }

@@ -1,18 +1,109 @@
 #include "collider.h"
+
 #include <algorithm>
 #include <cmath>
-#include <cstdint>
-#include <stdexcept>
-#include <vector>
+#include <cstddef>
+#include <limits>
 
-bool isDinoAndObstacleCollided(const Vector2 playerPosition,
-                               const Vector2 playerSize,
+namespace playground {
+namespace {
+
+struct PixelRange {
+  int begin;
+  int end; // Exclusive
+};
+
+PixelRange GetPixelRange(double start, double end, int dimension) {
+  const double clippedStart = std::max(0.0, start);
+  const double clippedEnd = std::min(static_cast<double>(dimension), end);
+
+  if (clippedStart >= clippedEnd) {
+    return {0, 0};
+  }
+
+  return {static_cast<int>(std::floor(clippedStart)),
+          static_cast<int>(std::ceil(clippedEnd))};
+}
+} // namespace
+
+bool IsValidCollider(const ColliderData &collider) {
+  const Rect &bounds = collider.bounds;
+  const double width = bounds.width;
+  const double height = bounds.height;
+  constexpr double maxDimension = std::numeric_limits<int>::max();
+
+  if (!std::isfinite(bounds.x) || !std::isfinite(bounds.y) ||
+      !std::isfinite(width) || !std::isfinite(height) || width < 1.0 ||
+      height < 1.0 || width > maxDimension || height > maxDimension ||
+      std::trunc(width) != width || std::trunc(height) != height) {
+    return false;
+  }
+
+  const auto maskWidth = static_cast<std::size_t>(width);
+  const auto maskHeight = static_cast<std::size_t>(height);
+  const auto maskSize = collider.alphaMask.size();
+
+  return maskSize / maskWidth == maskHeight && maskSize % maskWidth == 0;
+}
+bool CheckCollision(const ColliderData &a, const ColliderData &b) {
+  if (!IsValidCollider(a) || !IsValidCollider(b)) {
+    return false;
+  }
+
+  const int aWidth = static_cast<int>(a.bounds.width);
+  const int aHeight = static_cast<int>(a.bounds.height);
+  const int bWidth = static_cast<int>(b.bounds.width);
+  const int bHeight = static_cast<int>(b.bounds.height);
+
+  // Express B's origin relative to A's origin.
+  const double offsetX = static_cast<double>(b.bounds.x) - a.bounds.x;
+  const double offsetY = static_cast<double>(b.bounds.y) - a.bounds.y;
+
+  const PixelRange aColumns = GetPixelRange(offsetX, offsetX + bWidth, aWidth);
+  const PixelRange aRows = GetPixelRange(offsetY, offsetY + bHeight, aHeight);
+
+  if (aColumns.begin == aColumns.end || aRows.begin == aRows.end) {
+    return false;
+  }
+
+  for (int ay = aRows.begin; ay < aRows.end; ++ay) {
+    const auto aRowOffset = static_cast<std::size_t>(ay) * aWidth;
+    const double bLocalY = ay - offsetY;
+    const PixelRange bRows = GetPixelRange(bLocalY, bLocalY + 1.0, bHeight);
+
+    for (int ax = aColumns.begin; ax < aColumns.end; ++ax) {
+      if (a.alphaMask[aRowOffset + ax] == 0) {
+        continue;
+      }
+
+      const double bLocalX = ax - offsetX;
+      const PixelRange bColumns = GetPixelRange(bLocalX, bLocalX + 1.0, bWidth);
+
+      for (int by = bRows.begin; by < bRows.end; ++by) {
+        const auto bRowOffset = static_cast<std::size_t>(by) * bWidth;
+
+        for (int bx = bColumns.begin; bx < bColumns.end; ++bx) {
+          if (b.alphaMask[bRowOffset + bx] != 0) {
+            return true;
+          }
+        }
+      }
+    }
+  }
+
+  return false;
+}
+
+} // namespace playground
+/*
+bool isDinoAndObstacleCollided(const playground::Vec2 playerPosition,
+                               const playground::Vec2 playerSize,
                                const std::vector<std::uint8_t> &aMask,
                                const std::vector<Obstacle> &obstacles_) {
 
-  const Rectangle spriteBounds{playerPosition.x, playerPosition.y, playerSize.x,
-                               playerSize.y};
-  Rectangle collidedRec{};
+  const playground::Rect spriteBounds{playerPosition.x, playerPosition.y,
+                                      playerSize.x, playerSize.y};
+  playground::Rect collidedRec{};
   // Convert world coordinates to mask coordinates
   const int maskWidth = static_cast<int>(spriteBounds.width);
   const int maskHeight = static_cast<int>(spriteBounds.height);
@@ -20,12 +111,13 @@ bool isDinoAndObstacleCollided(const Vector2 playerPosition,
   const float scaleY = maskHeight / spriteBounds.height;
   for (auto &obstacle : obstacles_) {
 
-    const Vector2 position = obstacle.getPosition();
-    const Vector2 size = obstacle.getSize();
-    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
-    if (CheckCollisionRecs(spriteBounds, obstacleBounds)) {
+    const playground::Vec2 position = obstacle.getPosition();
+    const playground::Vec2 size = obstacle.getSize();
+    const playground::Rect obstacleBounds{position.x, position.y, size.x,
+                                          size.y};
+    if (Intersects(spriteBounds, obstacleBounds)) {
 
-      collidedRec = GetCollisionRec(spriteBounds, obstacleBounds);
+      collidedRec = GetCollisionRect(spriteBounds, obstacleBounds);
 
       const int startX =
           std::clamp(static_cast<int>(
@@ -134,8 +226,8 @@ bool CheckPackedIntersection(const s_PackedAlphaMask &mask, const int startX,
   return false;
 }
 
-bool isDinoAndObstacleCollidedPacked(const Vector2 playerPosition,
-                                     const Vector2 playerSize,
+bool isDinoAndObstacleCollidedPacked(const playground::Vec2 playerPosition,
+                                     const playground::Vec2 playerSize,
                                      const s_PackedAlphaMask &mask,
                                      const std::vector<Obstacle> &obstacles_) {
 
@@ -144,26 +236,27 @@ bool isDinoAndObstacleCollidedPacked(const Vector2 playerPosition,
     return false;
   }
 
-  const Rectangle spriteBounds{playerPosition.x, playerPosition.y, playerSize.x,
-                               playerSize.y};
+  const playground::Rect spriteBounds{playerPosition.x, playerPosition.y,
+                                      playerSize.x, playerSize.y};
 
   const float scaleX = mask.width / spriteBounds.width;
   const float scaleY = mask.height / spriteBounds.height;
 
   for (const auto &obstacle : obstacles_) {
 
-    const Vector2 position = obstacle.getPosition();
-    const Vector2 size = obstacle.getSize();
+    const playground::Vec2 position = obstacle.getPosition();
+    const playground::Vec2 size = obstacle.getSize();
 
-    const Rectangle obstacleBounds{position.x, position.y, size.x, size.y};
+    const playground::Rect obstacleBounds{position.x, position.y, size.x,
+                                          size.y};
 
     // Broad-phase collision detection.
-    if (!CheckCollisionRecs(spriteBounds, obstacleBounds)) {
+    if (!Intersects(spriteBounds, obstacleBounds)) {
       continue;
     }
 
-    const Rectangle intersection =
-        GetCollisionRec(spriteBounds, obstacleBounds);
+    const playground::Rect intersection =
+        GetCollisionRect(spriteBounds, obstacleBounds);
     const float localX = intersection.x - spriteBounds.x;
     const float localY = intersection.y - spriteBounds.y;
 
@@ -189,3 +282,4 @@ bool isDinoAndObstacleCollidedPacked(const Vector2 playerPosition,
 
   return false;
 }
+*/

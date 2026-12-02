@@ -2,16 +2,14 @@
 
 #include "Dino.h"
 #include "Obstacle.h"
-
 #include <vector>
+
+enum class ScreenState { Menu, Playing, GameOver };
 
 class DinoGame {
 private:
-  enum class ScreenState { Menu, Playing, GameOver };
-
   void StartRound(float groundY);
   void UpdateObstacles(float dt, float screenWidth, float groundY);
-  bool CheckCollision();
   bool CheckDinoCollision();
   void AdjustDifficulty(int delta);
   ScreenState state_ = ScreenState::Menu;
@@ -27,13 +25,13 @@ private:
   float elapsedSeconds = 0;
 
 public:
+  const std::vector<Obstacle> &GetObstacles() const;
+  const ScreenState GetScreenState() const;
+  const int GetDifficultyLevel() const;
+  const int GetScore() const;
+  const playground::Rect GetDinoBounds() const;
   void Update(float dt, bool enterPressed, bool jumpPressed, float screenWidth,
               float groundY, bool blinkDetected, bool downPressed);
-  void Draw(float screenWidth, float groundY, float screenHeight);
-  void drawMenu() const;
-  void drawWorld(float screenWidth, float groundY);
-  void drawHud() const;
-  void drawGameOverOverlay(float screenWidth, float screenHeight) const;
-  void LoadAssets();
-  void UnloadAssets();
+  void SetDinoSpriteData(playground::Vec2 size,
+                         const std::vector<std::uint8_t> &mask);
 };
