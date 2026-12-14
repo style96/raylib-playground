@@ -10,7 +10,7 @@ idf_component_register(
         "${PLAYGROUND_SRC}/helpers/helper.cpp"
     PRIV_INCLUDE_DIRS
         "${PLAYGROUND_SRC}"
-		PRIV_REQUIRES spi_flash esp_driver_i2c esp_lcd esp_driver_gpio
+		PRIV_REQUIRES spi_flash esp_driver_i2c esp_lcd esp_driver_gpio esp_timer
 
 )
 

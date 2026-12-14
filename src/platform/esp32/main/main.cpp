@@ -50,7 +50,7 @@ static esp_lcd_panel_handle_t init_oled(void) {
 
   esp_lcd_panel_io_i2c_config_t io_config{};
   io_config.dev_addr = OLED_ADDRESS;
-  io_config.scl_speed_hz = 100000;
+  io_config.scl_speed_hz = 400000;
   io_config.transaction_timeout_ms = 250;
   io_config.control_phase_bytes = 1;
   io_config.dc_bit_offset = 6;
@@ -154,9 +154,28 @@ void drawMenu(esp_lcd_panel_handle_t panel) {
       esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH, OLED_HEIGHT, frame));
 }
 
+constexpr TickType_t framePeriodForFps(int targetFps) {
+  return 1 + (configTICK_RATE_HZ - 1) / targetFps;
+}
+struct FrameTiming {
+  TickType_t schedule;
+  TickType_t period;
+};
+
+FrameTiming set_target_fps(int fps) {
+  return {xTaskGetTickCount(), framePeriodForFps(fps)};
+}
+
 void drawWorld(esp_lcd_panel_handle_t panel, const playground::Rect dinoBounds,
-               const std::vector<Obstacle> &obstacles) {
-  static uint8_t frame[OLED_WIDTH * OLED_HEIGHT / 8];
+               const std::vector<Obstacle> &obstacles,
+               bool forceRefresh = false) {
+
+  constexpr int pageHeight = 8;
+  constexpr int frameSize = OLED_WIDTH * OLED_HEIGHT / 8;
+
+  static uint8_t frame[frameSize]{};
+  static uint8_t previousFrame[frameSize]{};
+  static bool previousFrameValid = false;
   memset(frame, 0, sizeof(frame));
   fill_square(frame, dinoBounds.x, dinoBounds.y, dinoBounds.width,
               dinoBounds.height);
@@ -165,8 +184,30 @@ void drawWorld(esp_lcd_panel_handle_t panel, const playground::Rect dinoBounds,
     const auto bounds = obstacle.getBounds();
     fill_square(frame, bounds.x, bounds.y, bounds.width, bounds.height);
   }
-  ESP_ERROR_CHECK(
-      esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH, OLED_HEIGHT, frame));
+
+  if (forceRefresh || !previousFrameValid) {
+    ESP_ERROR_CHECK(
+        esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH, OLED_HEIGHT, frame));
+    memcpy(previousFrame, frame, sizeof(frame));
+    previousFrameValid = true;
+    return;
+  }
+
+  // PAGE by PAGE -- Optimization for full screen sending framebuffer in every
+  // frame
+  for (int y = 0; y < OLED_HEIGHT; y += pageHeight) {
+    const int offset = (y / pageHeight) * OLED_WIDTH;
+    const uint8_t *currentPage = frame + offset;
+    uint8_t *previousPage = previousFrame + offset;
+
+    if (memcmp(currentPage, previousPage, OLED_WIDTH) == 0) {
+      continue;
+    }
+    ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, y, OLED_WIDTH,
+                                              y + pageHeight, currentPage));
+
+    memcpy(previousPage, currentPage, OLED_WIDTH);
+  }
 }
 extern "C" void app_main(void) {
   const GameConfig config{
@@ -189,26 +230,38 @@ extern "C" void app_main(void) {
   };
   TickType_t previous_tick = xTaskGetTickCount();
   dino_game.SetDinoSpriteData({8.0f, 8.0f}, std::vector<std::uint8_t>(64, 1));
-
+  bool forceRefresh = true;
+  ScreenState previousState = ScreenState::GameOver;
+  // auto timing = set_target_fps(25);
+  FrameTiming timing{xTaskGetTickCount(), pdMS_TO_TICKS(30)};
   while (1) {
+    auto loopWhileStart = esp_timer_get_time();
     const TickType_t now = xTaskGetTickCount();
     const TickType_t elapsed_ticks = now - previous_tick;
     previous_tick = now;
     const float dt_seconds =
         static_cast<float>(elapsed_ticks) / configTICK_RATE_HZ;
-    float dt_ms = pdTICKS_TO_MS(elapsed_ticks);
+    printf("dt_seconds %f \n", dt_seconds);
     bool right_pressed = button_pressed(&right_button);
     bool down_pressed = false;
+    auto UpdateStart = esp_timer_get_time();
     dino_game.Update(dt_seconds, right_pressed, right_pressed, OLED_WIDTH,
                      OLED_HEIGHT, false, down_pressed);
+    auto UpdateEnd = esp_timer_get_time();
 
-    switch (dino_game.GetScreenState()) {
+    ScreenState currState = dino_game.GetScreenState();
+
+    switch (currState) {
     case ScreenState::Menu:
-      drawMenu(panel);
+      if (!(currState == previousState))
+        drawMenu(panel);
+      forceRefresh = true;
       break;
 
     case ScreenState::Playing:
-      drawWorld(panel, dino_game.GetDinoBounds(), dino_game.GetObstacles());
+      drawWorld(panel, dino_game.GetDinoBounds(), dino_game.GetObstacles(),
+                forceRefresh);
+      forceRefresh = false;
       // drawHud(game_.GetDifficultyLevel(), game_.GetScore());
       break;
 
@@ -216,9 +269,21 @@ extern "C" void app_main(void) {
       // drawWorld(panel, dino_game.GetDinoBounds(), dino_game.GetObstacles());
       //  drawHud(game_.GetDifficultyLevel(), game_.GetScore());
       //  drawGameOverOverlay(OLED_WIDTH, OLED_HEIGHT);
-      drawMenu(panel);
-
+      if (!(currState == previousState))
+        drawMenu(panel);
+      forceRefresh = true;
       break;
     }
+    previousState = currState;
+    auto SwitchEnd = esp_timer_get_time();
+
+    const auto UpdateUs = UpdateEnd - UpdateStart;
+    const auto WhileLoopTillUpdateUs = UpdateStart - loopWhileStart;
+    const auto SwitchUs = SwitchEnd - UpdateEnd;
+
+    printf("game_update() :  %llu us, WhileLoopTillUpdateUs: %llu us , "
+           "SwitchUs (drawWold): %llu us \n",
+           UpdateUs, WhileLoopTillUpdateUs, SwitchUs);
+    xTaskDelayUntil(&timing.schedule, timing.period);
   }
 }

@@ -1,0 +1,1117 @@
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 25275 us 
+dt_seconds 0.030000 
+game_update() :  107 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 134 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  66 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 152 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  26 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 11316 us 
+dt_seconds 0.030000 
+game_update() :  43 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 15046 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 15044 us 
+dt_seconds 0.030000 
+game_update() :  43 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 7587 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 117 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  38 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 152 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 109 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 7592 us 
+dt_seconds 0.030000 
+game_update() :  43 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 15044 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 15045 us 
+dt_seconds 0.030000 
+game_update() :  43 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 15046 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 7599 us 
+dt_seconds 0.030000 
+game_update() :  43 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 127 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  1717 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 135 us 
+dt_seconds 0.030000 
+game_update() :  108 us, WhileLoopTillUpdateUs: 211 us , SwitchUs (drawWold): 7764 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7653 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7651 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  113 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  119 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  126 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  265 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7654 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 199 us , SwitchUs (drawWold): 7628 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  154 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 15089 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 22545 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 22535 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 15082 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7630 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7632 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7631 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7631 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7630 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  157 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  133 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7637 us 
+dt_seconds 0.030000 
+game_update() :  152 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7629 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7636 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7628 us 
+dt_seconds 0.030000 
+game_update() :  133 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  152 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 15081 us 
+dt_seconds 0.030000 
+game_update() :  145 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 22535 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 22543 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 15089 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7628 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  126 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7637 us 
+dt_seconds 0.030000 
+game_update() :  181 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7655 us 
+dt_seconds 0.030000 
+game_update() :  148 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7626 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 15086 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 22547 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 22540 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 15086 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  154 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7637 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7636 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  134 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  133 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  152 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  133 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  152 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 15096 us 
+dt_seconds 0.030000 
+game_update() :  133 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 22547 us 
+dt_seconds 0.030000 
+game_update() :  153 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 22536 us 
+dt_seconds 0.030000 
+game_update() :  152 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 15083 us 
+dt_seconds 0.030000 
+game_update() :  119 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  195 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7659 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  154 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  131 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 15092 us 
+dt_seconds 0.030000 
+game_update() :  144 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 22539 us 
+dt_seconds 0.030000 
+game_update() :  128 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 22537 us 
+dt_seconds 0.030000 
+game_update() :  154 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 15075 us 
+dt_seconds 0.030000 
+game_update() :  141 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  149 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  149 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  149 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  149 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7632 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7632 us 
+dt_seconds 0.030000 
+game_update() :  149 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7631 us 
+dt_seconds 0.030000 
+game_update() :  137 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7631 us 
+dt_seconds 0.030000 
+game_update() :  148 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7631 us 
+dt_seconds 0.030000 
+game_update() :  136 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7632 us 
+dt_seconds 0.030000 
+game_update() :  149 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7628 us 
+dt_seconds 0.030000 
+game_update() :  136 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7625 us 
+dt_seconds 0.030000 
+game_update() :  148 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7622 us 
+dt_seconds 0.030000 
+game_update() :  147 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 15083 us 
+dt_seconds 0.030000 
+game_update() :  152 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 22532 us 
+dt_seconds 0.030000 
+game_update() :  127 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 22528 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 15073 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7626 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 3903 us 
+dt_seconds 0.030000 
+game_update() :  180 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 3918 us 
+dt_seconds 0.030000 
+game_update() :  147 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 3895 us 
+dt_seconds 0.030000 
+game_update() :  127 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 3906 us 
+dt_seconds 0.030000 
+game_update() :  143 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 3904 us 
+dt_seconds 0.030000 
+game_update() :  127 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 3910 us 
+dt_seconds 0.030000 
+game_update() :  143 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 3908 us 
+dt_seconds 0.030000 
+game_update() :  127 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 3913 us 
+dt_seconds 0.030000 
+game_update() :  143 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 3909 us 
+dt_seconds 0.030000 
+game_update() :  127 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 3913 us 
+dt_seconds 0.030000 
+game_update() :  143 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 3909 us 
+dt_seconds 0.030000 
+game_update() :  127 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 3913 us 
+dt_seconds 0.030000 
+game_update() :  275 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 25619 us 
+dt_seconds 0.030000 
+game_update() :  2 us, WhileLoopTillUpdateUs: 199 us , SwitchUs (drawWold): 0 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  60 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 25238 us 
+dt_seconds 0.030000 
+game_update() :  39 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 127 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  38 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  30 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  34 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  27 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  23 us, WhileLoopTillUpdateUs: 140 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  167 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 127 us 
+dt_seconds 0.030000 
+game_update() :  79 us, WhileLoopTillUpdateUs: 184 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7653 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7653 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7651 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7651 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7651 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  113 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 172 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  122 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  107 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7636 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7637 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7633 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7636 us 
+dt_seconds 0.030000 
+game_update() :  111 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7634 us 
+dt_seconds 0.030000 
+game_update() :  103 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  202 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  140 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7629 us 
+dt_seconds 0.030000 
+game_update() :  140 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7635 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7640 us 
+dt_seconds 0.030000 
+game_update() :  140 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7639 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  140 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7638 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  140 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7637 us 
+dt_seconds 0.030000 
+game_update() :  132 us, WhileLoopTillUpdateUs: 176 us , SwitchUs (drawWold): 7641 us 
+dt_seconds 0.030000 
+game_update() :  204 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 25615 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 191 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  1 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  5 us, WhileLoopTillUpdateUs: 116 us , SwitchUs (drawWold): 1 us 
+dt_seconds 0.030000 
+game_update() :  55 us, WhileLoopTillUpdateUs: 120 us , SwitchUs (drawWold): 25232 us 
+dt_seconds 0.030000 
+game_update() :  43 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 127 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  46 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  26 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 136 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  38 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 118 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 148 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  31 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  19 us, WhileLoopTillUpdateUs: 144 us , SwitchUs (drawWold): 119 us 
+dt_seconds 0.030000 
+game_update() :  171 us, WhileLoopTillUpdateUs: 132 us , SwitchUs (drawWold): 127 us 
+dt_seconds 0.030000 
+game_update() :  75 us, WhileLoopTillUpdateUs: 188 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7642 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7654 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7655 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7654 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7654 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7653 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7652 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  110 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7654 us 
+dt_seconds 0.030000 
+game_update() :  119 us, WhileLoopTillUpdateUs: 168 us , SwitchUs (drawWold): 7653 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7650 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7649 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7648 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7645 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7647 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7644 us 
+dt_seconds 0.030000 
+game_update() :  99 us, WhileLoopTillUpdateUs: 180 us , SwitchUs (drawWold): 7646 us 
+dt_seconds 0.030000 
+game_update() :  115 us, WhileLoopTillUpdateUs: 164 us , SwitchUs (drawWold): 7643 us 
+dt_seconds 0.030000 
