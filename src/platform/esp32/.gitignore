@@ -1,0 +1,8 @@
+# ESP-IDF build output and local configuration
+/build/
+/sdkconfig
+/sdkconfig.old
+/managed_components/
+
+# Local VS Code workspace
+/main/esp32.code-workspace

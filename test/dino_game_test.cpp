@@ -1,5 +1,6 @@
 #include "../src/core/math_types.h"
 #include "../src/game/dino/dino_game.h"
+#include "../src/game/dino/game_config.h"
 #include <iostream>
 
 using namespace playground;
@@ -18,7 +19,7 @@ const char *ToString(ScreenState state) {
 }
 
 int TestIsStatePlaying() {
-  DinoGame game;
+  DinoGame game{GameConfig{}};
   if (game.GetScreenState() != ScreenState::Menu) {
     return 1;
   }
@@ -34,9 +35,9 @@ int TestIsStatePlaying() {
   }
   const auto bounds = game.GetDinoBounds();
 
-  if (bounds.x != 100 || bounds.y != 298 || game.GetDinoBounds().width != 2 ||
+  if (bounds.x != 80 || bounds.y != 298 || game.GetDinoBounds().width != 2 ||
       bounds.height != 2) {
-    std::cerr << "expected Dino Bounds {100, 298, 2, 2}, got {" << bounds.x
+    std::cerr << "expected Dino Bounds {80, 298, 2, 2}, got {" << bounds.x
               << "," << bounds.y << "," << bounds.width << "," << bounds.height
               << "}" << '\n';
     return 1;
@@ -45,7 +46,7 @@ int TestIsStatePlaying() {
 }
 
 int TestAlphaMaskEmpty() {
-  DinoGame game;
+  DinoGame game{GameConfig{}};
   Vec2 sourceSize{2.0f, 2.0f};
   std::vector<std::uint8_t> alphaMask{};
   game.SetDinoSpriteData(sourceSize, alphaMask);
@@ -62,7 +63,7 @@ int TestAlphaMaskEmpty() {
 }
 
 int TestScaledDinoAndScoreTiming() {
-  DinoGame game;
+  DinoGame game{GameConfig{}};
   game.SetDinoSpriteData({2.0f, 2.0f}, {1, 1, 1, 1}, 1.5f);
   constexpr float worldWidth = 1280.0f;
   constexpr float groundY = 300.0f;

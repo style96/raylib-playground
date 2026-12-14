@@ -2,17 +2,11 @@
 #include "../../helpers/helper.h"
 #include <cmath>
 
-namespace {
-constexpr float minObstacleWidth = 18.0f;
-constexpr float maxObstacleWidth = 34.0f;
-constexpr float minObstacleHeight = 30.0f;
-constexpr float maxObstacleHeight = 60.0f;
-constexpr float obstacleSpeed = 500.0f;
-} // namespace
-
 void Obstacle::Spawn(float x, float groundY) {
-  const float width = std::round(RandFloat(minObstacleWidth, maxObstacleWidth));
-  const float height = std::round(RandFloat(minObstacleHeight, maxObstacleHeight));
+  const float width =
+      std::round(RandFloat(config_.minObstacleWidth, config_.maxObstacleWidth));
+  const float height = std::round(
+      RandFloat(config_.minObstacleHeight, config_.maxObstacleHeight));
 
   rect = playground::Rect{x, groundY - height, width, height};
   const auto maskWidth = static_cast<std::size_t>(width);
@@ -21,10 +15,12 @@ void Obstacle::Spawn(float x, float groundY) {
   active = true;
 }
 
+Obstacle::Obstacle(GameConfig config) { config_ = config; }
+
 Obstacle::~Obstacle() {}
 
 void Obstacle::update(float dt) {
-  rect.x -= obstacleSpeed * dt;
+  rect.x -= config_.obstacleSpeed * dt;
 
   if (rect.x + rect.width < 0.0f) {
     active = false;

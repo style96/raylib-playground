@@ -8,13 +8,14 @@ enum class ScreenState { Menu, Playing, GameOver };
 
 class DinoGame {
 private:
-  void StartRound(float groundY);
+  void StartRound(float worldWidth, float groundY);
   void UpdateObstacles(float dt, float worldWidth, float groundY);
   bool CheckDinoCollision();
   void AdjustDifficulty(int delta);
   ScreenState state_ = ScreenState::Menu;
   Dino dino_;
   std::vector<Obstacle> obstacles_;
+  GameConfig config_;
 
   static constexpr float firstSpawnInterval_ = 2.0f;
   static constexpr int initialDifficulty = 1;
@@ -27,10 +28,11 @@ private:
   double scoreElapsedSeconds_ = 0.0;
 
 public:
+  DinoGame(GameConfig config);
   const std::vector<Obstacle> &GetObstacles() const;
-  const ScreenState GetScreenState() const;
-  const int GetDifficultyLevel() const;
-  const int GetScore() const;
+  ScreenState GetScreenState() const;
+  int GetDifficultyLevel() const;
+  int GetScore() const;
   const playground::Rect GetDinoBounds() const;
   void Update(float dt, bool enterPressed, bool jumpPressed, float worldWidth,
               float groundY, bool blinkDetected, bool downPressed);

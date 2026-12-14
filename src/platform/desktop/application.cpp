@@ -19,10 +19,10 @@ Application::Application(BlinkSource &blinkSource)
 
 bool Application::Run(SmartSpectraSource *cameraSource) {
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-  InitWindow(windowConfig::initialWindowWidth, windowConfig::initialWindowHeight,
-             windowConfig::title);
-  const RenderTexture2D scene =
-      LoadRenderTexture(windowConfig::logicalWidth, windowConfig::logicalHeight);
+  InitWindow(windowConfig::initialWindowWidth,
+             windowConfig::initialWindowHeight, windowConfig::title);
+  const RenderTexture2D scene = LoadRenderTexture(windowConfig::logicalWidth,
+                                                  windowConfig::logicalHeight);
   if (scene.id == 0) {
     TraceLog(LOG_ERROR, "Failed to create the game render texture");
     CloseWindow();
@@ -31,7 +31,8 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
   SetTextureFilter(scene.texture, TEXTURE_FILTER_BILINEAR);
 
   constexpr float logicalWidth = static_cast<float>(windowConfig::logicalWidth);
-  constexpr float logicalHeight = static_cast<float>(windowConfig::logicalHeight);
+  constexpr float logicalHeight =
+      static_cast<float>(windowConfig::logicalHeight);
   constexpr float groundHeightRatio = 0.7f;
   constexpr float groundY = logicalHeight * groundHeightRatio;
   const auto dinoAssetPath = (std::filesystem::path{GetApplicationDirectory()} /
@@ -89,8 +90,8 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
 #endif
         const float windowWidth = static_cast<float>(GetScreenWidth());
         const float windowHeight = static_cast<float>(GetScreenHeight());
-        const float viewportScale = std::min(windowWidth / logicalWidth,
-                                             windowHeight / logicalHeight);
+        const float viewportScale =
+            std::min(windowWidth / logicalWidth, windowHeight / logicalHeight);
         BeginTextureMode(scene);
         ClearBackground(RAYWHITE);
         dinoRenderer.Draw(logicalWidth, groundY, logicalHeight, viewportScale,
@@ -128,8 +129,8 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
         ClearBackground(BLACK);
         // A render texture is vertically flipped when drawn as a texture.
         DrawTexturePro(scene.texture,
-                       {0.0f, 0.0f, logicalWidth, -logicalHeight},
-                       viewport, {}, 0.0f, WHITE);
+                       {0.0f, 0.0f, logicalWidth, -logicalHeight}, viewport, {},
+                       0.0f, WHITE);
         EndDrawing();
       }
 #ifdef PLAYGROUND_HAS_SMARTSPECTRA

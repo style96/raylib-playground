@@ -3,6 +3,7 @@
 #include "../../helpers/helper.h"
 #include <algorithm>
 #include <cmath>
+#include <iostream>
 #include <iterator>
 #include <limits>
 
@@ -22,15 +23,17 @@ constexpr SpawnIntervalRange spawnIntervals[] = {
 };
 } // namespace
 
+DinoGame::DinoGame(GameConfig config) { config_ = config; }
+
 const std::vector<Obstacle> &DinoGame::GetObstacles() const {
   return obstacles_;
 }
 
-const ScreenState DinoGame::GetScreenState() const { return state_; }
+ScreenState DinoGame::GetScreenState() const { return state_; }
 
-const int DinoGame::GetDifficultyLevel() const { return difficultyLevel_; }
+int DinoGame::GetDifficultyLevel() const { return difficultyLevel_; }
 
-const int DinoGame::GetScore() const { return score; }
+int DinoGame::GetScore() const { return score; }
 
 const playground::Rect DinoGame::GetDinoBounds() const {
   return dino_.getBounds();
@@ -39,6 +42,7 @@ const playground::Rect DinoGame::GetDinoBounds() const {
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
                       float worldWidth, float groundY, bool blinkDetected,
                       bool downPressed) {
+
   if (!std::isfinite(dt) || dt < 0.0f) {
     return;
   }
@@ -47,7 +51,7 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
   case ScreenState::Menu:
   case ScreenState::GameOver:
     if (enterPressed) {
-      StartRound(groundY);
+      StartRound(worldWidth, groundY);
     }
     break;
 
@@ -79,8 +83,10 @@ void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
   }
 }
 
-void DinoGame::StartRound(float groundY) {
-  if (!dino_.Reset(groundY)) {
+void DinoGame::StartRound(float worldWidth, float groundY) {
+  constexpr float dinoStartFraction = 0.10f;
+  const float startX = worldWidth * dinoStartFraction;
+  if (!dino_.Reset(startX, groundY)) {
     return;
   }
   obstacles_.clear();
@@ -106,7 +112,7 @@ void DinoGame::UpdateObstacles(float dt, float worldWidth, float groundY) {
   if (spawnTimer_ >= spawnInterval_) {
     spawnTimer_ -= spawnInterval_;
 
-    auto &obstacle = obstacles_.emplace_back();
+    auto &obstacle = obstacles_.emplace_back(config_);
     obstacle.Spawn(worldWidth, groundY);
 
     const auto &range = spawnIntervals[difficultyLevel_ - initialDifficulty];

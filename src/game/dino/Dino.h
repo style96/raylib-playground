@@ -21,7 +21,7 @@ public:
   Dino() = default;
   Dino(const Dino &) = delete;
   Dino &operator=(const Dino &) = delete;
-  bool Reset(float groundY);
+  bool Reset(float startX, float groundY);
   void update(float dt, bool jumpPressed, float groundY, bool downPressed);
   const playground::Rect getBounds() const;
   playground::ColliderData GetCollider() const;

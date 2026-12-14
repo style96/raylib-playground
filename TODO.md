@@ -1,50 +1,33 @@
 # Raylib Playground TODO
 
-- [ ] Use SmartSpectra camera tracking in the eight-second difficulty rule. `Poll()` reports blink events. Pass eye-tracking validity from `SmartSpectraSource` to `DinoGame` through `Application`. Reset the timer when face or eye tracking is lost. After tracking resumes, decrease difficulty only after eight uninterrupted seconds with eyes open.
+## Implemented
 
+- [x] Use platform-independent `Vec2` and `Rect` types in the game core.
+- [x] Decouple collision detection from Raylib and game entity classes.
+- [x] Keep desktop texture ownership in the desktop platform layer.
+- [x] Separate the desktop application, headless test targets, and ESP-IDF project.
+- [x] Wire the shared `DinoGame` into the ESP32 OLED prototype with GPIO input and platform-specific obstacle settings.
 
-# ESP32 Migration
-| Topic | Recommendation |
-|:------------------:|:-----------------------------------------------------------------:|
-| Alpha mask | Use a packed bitmask. |
-| Dynamic allocation | Reduce allocations in the game loop. |
-| std::vector | Use `reserve()` where appropriate. |
-| Obstacle count | Set an upper limit. |
-| PNG files | Evaluate preprocessed sprite data. |
-| Color format | Evaluate RGB565. |
-| Floating point | Keep floating point initially and optimize based on measurements. |
-| Rendering | Evaluate dirty rectangles for partial redraws. |
-| Logging | Make logging configurable. |
-| Resolution | Support different display sizes independently of the Raylib window. |
+## Verification
 
-Refactoring roadmap
+- [ ] Follow the [README](README.md) from a clean build directory. Launch the Windows desktop executable and run all eight headless CTest cases.
+- [ ] Build and flash the firmware. Verify start, jump, collision, and restart on the ESP32 OLED.
+- [ ] Update the Dino bounds test diagnostic to report the expected starting X of `80`.
 
-- [ ]  Math Types
-Define custom Vec2 and Rect types.
-- [ ]  Collision Decoupling
-Remove the Obstacle and Raylib dependencies.
-- [ ]  Unit Tests
-Run collision tests without Raylib.
-- [ ]  Renderer Abstraction
-Define the IRenderer interface.
-- [ ]  Asset Management
-Move texture ownership to the platform layer.
-- [ ]  Input Abstraction
-Separate keyboard, SmartSpectra, and GPIO input implementations.
-- [ ]  Game Loop
-Separate game updates and rendering from platform lifecycle management.
-- [ ]  Build System
-Separate core and platform targets.
-- [ ]  Headless Test
-Build and test the game logic without Raylib.
-- [ ]  ESP32 Port
-Implement AdafruitRenderer.
+## ESP32 prototype
 
-# Architecture Example
+- [ ] Measure the game update, OLED framebuffer drawing, and I²C transfer separately. Use the results to set the game update and display refresh rates.
+- [ ] Tune jump height and timing for the 128 × 64 playfield.
+- [ ] Add an OLED HUD and a dedicated Game Over screen. Decide whether to use the second GPIO button.
+- [ ] Evaluate partial OLED redraws if full-frame I²C transfers limit responsiveness. Evaluate allocation limits, preprocessed assets, and numeric changes only where measurements justify them. Revisit RGB565 for a future color display.
+- [ ] Revisit packed collision masks as a low-priority optimization after profiling the active collider on ESP32.
 
-![Architecture](image.png)
+## Shared game and input
 
-# How to use codex as Tech Lead
+- [ ] Pass eye-tracking validity from `SmartSpectraSource` through `Application` to `DinoGame`. Reset the eight-second difficulty timer when face or eye tracking is lost and decrease difficulty only after eight uninterrupted seconds of valid eyes-open tracking.
+- [ ] Review the desktop and ESP32 input mappings and renderer responsibilities once both platform loops are stable. Introduce a shared interface if both implementations need the same contract.
+
+## How to use Codex as tech lead
 
 - Overall progress review
 

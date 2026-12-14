@@ -1,11 +1,11 @@
 #include "Dino.h"
 #include "../../core/collider.h"
+#include <iostream>
 
 namespace {
-constexpr float dinoStartX = 100.0f;
 constexpr float jumpSpeed = 650.0f;
 constexpr float fastFallGravity = 20000.0f;
-}
+} // namespace
 
 playground::ColliderData Dino::GetCollider() const {
   return {player, alphaMask, maskSize_};
@@ -22,8 +22,8 @@ void Dino::SetSpriteData(playground::Vec2 sourceSize,
 //   return packedMask_;
 // }
 
-bool Dino::Reset(float groundY) {
-  playground::Rect bounds{dinoStartX, groundY - worldSize_.y, worldSize_.x,
+bool Dino::Reset(float startX, float groundY) {
+  playground::Rect bounds{startX, groundY - worldSize_.y, worldSize_.x,
                           worldSize_.y};
   if (!playground::IsValidCollider({bounds, alphaMask, maskSize_})) {
     return false;

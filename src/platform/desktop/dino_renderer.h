@@ -1,5 +1,6 @@
 #pragma once
 #include "../../core/math_types.h"
+#include "../../game/dino/Obstacle.h"
 #include "../../game/dino/dino_game.h"
 
 class DinoAssets;
