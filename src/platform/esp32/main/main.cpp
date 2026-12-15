@@ -9,13 +9,14 @@
 #include "freertos/task.h"
 #include "game/dino/dino_game.h"
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-
 enum {
   OLED_WIDTH = 128,
   OLED_HEIGHT = 64,
+  SCREEN_PAGES = OLED_HEIGHT / 8,
   OLED_ADDRESS = 0x3C,
   SQUARE_SIZE = 8,
   PLAYER_Y = OLED_HEIGHT - SQUARE_SIZE,
@@ -28,6 +29,11 @@ enum {
 
 static const gpio_num_t RIGHT_BUTTON_PIN = GPIO_NUM_18;
 static const gpio_num_t LEFT_BUTTON_PIN = GPIO_NUM_19;
+using Page = std::array<uint8_t, OLED_WIDTH>;
+using Framebuffer = std::array<Page, SCREEN_PAGES>;
+
+Framebuffer framebuffer{};
+Framebuffer previous_fb{};
 
 typedef struct {
   gpio_num_t pin;
@@ -98,23 +104,6 @@ static bool button_pressed(button_t *button) {
   return pressed;
 }
 
-static void fill_square(uint8_t *frame, int x, int y, int w, int h) {
-  const int left = std::clamp<int>(x, 0, OLED_WIDTH);
-  const int right = std::clamp<int>(x + w, 0, OLED_WIDTH);
-  const int top = std::clamp<int>(y, 0, OLED_HEIGHT);
-  const int bottom = std::clamp<int>(y + h, 0, OLED_HEIGHT);
-
-  if (left >= right || top >= bottom) {
-    return;
-  }
-
-  for (int row = top; row < bottom; ++row) {
-    for (int col = left; col < right; ++col) {
-      frame[(row / 8) * OLED_WIDTH + col] |= 1U << (row % 8);
-    }
-  }
-}
-
 void drawMenu(esp_lcd_panel_handle_t panel) {
 
   const uint8_t letter_g[3] = {0x7f, 0x49, 0x7b};
@@ -166,49 +155,120 @@ FrameTiming set_target_fps(int fps) {
   return {xTaskGetTickCount(), framePeriodForFps(fps)};
 }
 
-void drawWorld(esp_lcd_panel_handle_t panel, const playground::Rect dinoBounds,
-               const std::vector<Obstacle> &obstacles,
-               bool forceRefresh = false) {
+/// @brief Clears all pixels in the framebuffer.
+static inline void gfx_clear(void) { framebuffer.fill(Page{}); }
 
-  constexpr int pageHeight = 8;
-  constexpr int frameSize = OLED_WIDTH * OLED_HEIGHT / 8;
+/// @brief Sets one framebuffer pixel. Coordinates outside the display are
+/// ignored.
+/// @param x Pixel column measured from the left edge.
+/// @param y Pixel row measured from the top edge.
+static inline void gfx_pixel(int x, int y) {
+  if (x < 0 || x >= OLED_WIDTH || y < 0 || y >= OLED_HEIGHT) {
+    return;
+  }
+  const int page = y / 8;
+  const int bit = y % 8;
+  const uint8_t mask = (1U << bit);
+  framebuffer[page][x] |= mask;
+}
+/// @brief Fills a rectangle in the framebuffer, clipping it to the display
+/// bounds.
+/// @param x Left edge of the rectangle in pixels.
+/// @param y Top edge of the rectangle in pixels.
+/// @param w Rectangle width in pixels.
+/// @param h Rectangle height in pixels.
+static inline void gfx_fill_rectangle(int x, int y, int w, int h) {
+  if (x + w < 0 || y + h < 0 || x >= OLED_WIDTH || y >= OLED_HEIGHT || w <= 0 ||
+      h <= 0) {
+    return;
+  }
+  if (x + w >= OLED_WIDTH) {
+    w = OLED_WIDTH - x;
+  }
+  if (y + h >= OLED_HEIGHT) {
+    h = OLED_HEIGHT - y;
+  }
+  if (x < 0) {
+    w = w + x;
+    x = 0;
+  }
+  if (y < 0) {
+    h = h + y;
+    y = 0;
+  }
+  for (int j = y; j < y + h; j++)
+    for (int i = x; i < x + w; i++) {
+      gfx_pixel(i, j);
+    }
+}
 
-  static uint8_t frame[frameSize]{};
-  static uint8_t previousFrame[frameSize]{};
-  static bool previousFrameValid = false;
-  memset(frame, 0, sizeof(frame));
-  fill_square(frame, dinoBounds.x, dinoBounds.y, dinoBounds.width,
-              dinoBounds.height);
+/// @brief Sends the entire framebuffer to the OLED.
+/// @param panel Initialized OLED panel handle.
+/// @note If dirty updates follow, the caller must synchronize previous_fb.
+void oled_flush(esp_lcd_panel_handle_t panel) {
+  ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH,
+                                            OLED_HEIGHT, &framebuffer[0][0]));
+}
+/// @brief Sends the span from the first to the last changed column in each
+/// dirty OLED page.
+/// @param panel Initialized OLED panel handle.
+/// @pre previous_fb matches the frame currently shown on the OLED.
+/// @post previous_fb matches framebuffer.
+void oled_flush_dirty(esp_lcd_panel_handle_t panel) {
+  for (int page = 0; page < SCREEN_PAGES; page++) {
+    const auto &curr = framebuffer[page];
+    auto &prev = previous_fb[page];
+    const auto first =
+        std::mismatch(curr.cbegin(), curr.cend(), prev.cbegin()).first;
+
+    if (first == curr.cend()) {
+      continue;
+    }
+    const auto end = std::mismatch(curr.crbegin(), curr.crend(), prev.crbegin())
+                         .first.base();
+    const int x_start = static_cast<int>(first - curr.cbegin());
+    const int x_end = static_cast<int>(end - curr.cbegin());
+    const int y_start = page * 8;
+    ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(
+        panel, x_start, y_start, x_end, y_start + 8, curr.data() + x_start));
+
+    std::copy(first, end, prev.begin() + x_start);
+  }
+}
+
+/// @brief Draws the dino and obstacles into the framebuffer and refreshes the
+/// OLED.
+/// @param panel Initialized OLED panel handle.
+/// @param dinoBounds Dino position and dimensions in pixels.
+/// @param obstacles Obstacles to draw using their current bounds.
+/// @param forceRefresh If true, sends the full frame. Otherwise, sends dirty
+/// spans.
+/// @pre For a dirty refresh, previous_fb matches the frame currently shown on
+/// the OLED.
+void drawGame_dirty(esp_lcd_panel_handle_t panel,
+                    const playground::Rect dinoBounds,
+                    const std::vector<Obstacle> &obstacles,
+                    bool forceRefresh = false) {
+
+  gfx_clear();
+  gfx_fill_rectangle(dinoBounds.x, dinoBounds.y, dinoBounds.width,
+                     dinoBounds.height);
 
   for (const auto &obstacle : obstacles) {
     const auto bounds = obstacle.getBounds();
-    fill_square(frame, bounds.x, bounds.y, bounds.width, bounds.height);
+    gfx_fill_rectangle(bounds.x, bounds.y, bounds.width, bounds.height);
   }
 
-  if (forceRefresh || !previousFrameValid) {
-    ESP_ERROR_CHECK(
-        esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH, OLED_HEIGHT, frame));
-    memcpy(previousFrame, frame, sizeof(frame));
-    previousFrameValid = true;
+  if (forceRefresh) {
+    ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH,
+                                              OLED_HEIGHT, &framebuffer[0][0]));
+    previous_fb = framebuffer;
     return;
   }
 
-  // PAGE by PAGE -- Optimization for full screen sending framebuffer in every
-  // frame
-  for (int y = 0; y < OLED_HEIGHT; y += pageHeight) {
-    const int offset = (y / pageHeight) * OLED_WIDTH;
-    const uint8_t *currentPage = frame + offset;
-    uint8_t *previousPage = previousFrame + offset;
-
-    if (memcmp(currentPage, previousPage, OLED_WIDTH) == 0) {
-      continue;
-    }
-    ESP_ERROR_CHECK(esp_lcd_panel_draw_bitmap(panel, 0, y, OLED_WIDTH,
-                                              y + pageHeight, currentPage));
-
-    memcpy(previousPage, currentPage, OLED_WIDTH);
-  }
+  oled_flush_dirty(panel);
 }
+
 extern "C" void app_main(void) {
   const GameConfig config{
       .minObstacleWidth = 6.0f,
@@ -218,7 +278,6 @@ extern "C" void app_main(void) {
       .obstacleSpeed = 60.0f,
   };
   DinoGame dino_game{config};
-  int dif_lvl = dino_game.GetDifficultyLevel();
 
   esp_lcd_panel_handle_t panel = init_oled();
   init_buttons();
@@ -228,6 +287,10 @@ extern "C" void app_main(void) {
       .stable_level = 1,
       .previous_sample = 1,
   };
+  gfx_clear();
+  oled_flush(panel);
+  previous_fb = framebuffer;
+
   TickType_t previous_tick = xTaskGetTickCount();
   dino_game.SetDinoSpriteData({8.0f, 8.0f}, std::vector<std::uint8_t>(64, 1));
   bool forceRefresh = true;
@@ -259,8 +322,8 @@ extern "C" void app_main(void) {
       break;
 
     case ScreenState::Playing:
-      drawWorld(panel, dino_game.GetDinoBounds(), dino_game.GetObstacles(),
-                forceRefresh);
+      drawGame_dirty(panel, dino_game.GetDinoBounds(), dino_game.GetObstacles(),
+                     forceRefresh);
       forceRefresh = false;
       // drawHud(game_.GetDifficultyLevel(), game_.GetScore());
       break;
