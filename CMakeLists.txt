@@ -16,7 +16,8 @@ target_link_libraries(playground_game
     PRIVATE playground_helpers playground_collider
 )
 
-
+add_library(playground_frame_protocol STATIC src/spectator/frame_protocol.cpp)
+target_compile_features(playground_frame_protocol PUBLIC cxx_std_20)
 
 if(PLAYGROUND_BUILD_DESKTOP)
 add_subdirectory(src/platform/desktop)

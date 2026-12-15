@@ -3,6 +3,8 @@ set(PLAYGROUND_SRC "${CMAKE_CURRENT_LIST_DIR}/../../..")
 idf_component_register(
     SRCS
         "main.cpp"
+        "spectator_stream.cpp"
+        "${PLAYGROUND_SRC}/spectator/frame_protocol.cpp"
         "${PLAYGROUND_SRC}/game/dino/Dino.cpp"
         "${PLAYGROUND_SRC}/game/dino/Obstacle.cpp"
         "${PLAYGROUND_SRC}/game/dino/dino_game.cpp"

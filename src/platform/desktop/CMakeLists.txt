@@ -29,6 +29,20 @@ add_executable(raylib_playground main.cpp
 target_compile_features(raylib_playground PRIVATE cxx_std_20)
 target_link_libraries(raylib_playground PRIVATE raylib playground_game)
 
+add_executable(dino_spectator spectator_main.cpp serial_port.cpp)
+target_link_libraries(dino_spectator PRIVATE raylib playground_frame_protocol)
+set(spectator_assets "${PROJECT_SOURCE_DIR}/assets/images")
+add_custom_target(dino_spectator_assets
+  COMMAND ${CMAKE_COMMAND} -E make_directory
+          "$<TARGET_FILE_DIR:dino_spectator>/assets/spectator"
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+          "${spectator_assets}/dino0.png" "${spectator_assets}/dino1.png"
+          "${spectator_assets}/dino2.png" "${spectator_assets}/dead.png"
+          "$<TARGET_FILE_DIR:dino_spectator>/assets/spectator"
+  VERBATIM
+)
+add_dependencies(dino_spectator dino_spectator_assets)
+
 if(PLAYGROUND_ENABLE_SMARTSPECTRA)
   find_package(SmartSpectra CONFIG REQUIRED HINTS "$ENV{SMARTSPECTRA_SDK_PATH}")
   target_sources(raylib_playground PRIVATE ../../input/smartspectra_source.cpp)

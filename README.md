@@ -42,7 +42,7 @@ cmake --build out/build/desktop/x64-smartspectra --target raylib_playground
 
 ### Headless tests
 
-Use the same Windows toolchain to build the shared game, collision, and helper code without Raylib. The full build produces the three test executables used by the eight registered CTest cases.
+Use the same Windows toolchain to test the shared game, collision, helper, and spectator protocol code without Raylib.
 
 ```powershell
 cmake --preset x64-debug -B out/build/desktop/x64-headless -DPLAYGROUND_BUILD_DESKTOP=OFF -DBUILD_TESTING=ON
@@ -76,3 +76,24 @@ idf.py -C src/platform/esp32 -B "$firmwareBuild" -p COM7 flash monitor
 ```
 
 Press **Ctrl+]** to exit the monitor. To rebuild after a code change, run the build command again. If you use VS Code instead of the terminal commands, open `src/platform/esp32/` as the ESP-IDF project and select your local ESP-IDF installation and serial port.
+
+## Watch the ESP32 game in Raylib
+
+Flash the ESP32 firmware from this branch and leave the board connected over USB. Close the ESP-IDF serial monitor so that the spectator can open the same port. The stream uses the ESP32's default UART console at **115200 baud, 8N1**.
+
+From an x64 Developer PowerShell, build and run the spectator. Replace `COM7` with the port used to flash your board.
+
+```powershell
+cmake --preset x64-debug -B out/build/desktop/x64-debug
+cmake --build out/build/desktop/x64-debug --target dino_spectator
+.\out\build\desktop\x64-debug\src\platform\desktop\dino_spectator.exe COM7
+```
+
+Press the button on the ESP32 to start, jump, or restart. The desktop window displays the board's score, difficulty, and game state. You can resize it while watching. On Linux and macOS, pass the serial device path, such as `/dev/ttyUSB0` or `/dev/cu.usbserial-0001`.
+
+### Follow one frame through the code
+
+1. [dino_game.cpp](src/game/dino/dino_game.cpp) captures a `DinoFrame` after the ESP32 updates the game. It copies the dimensions of the world, the player and obstacle rectangles, the score, and the current pose. ESP32 uses a 128 × 64 world. The airborne and game-over poses come from the game state, and the running poses alternate every 120 ms.
+2. [spectator_stream.cpp](src/platform/esp32/main/spectator_stream.cpp) hands the frame to a task that writes to the serial console. The queue holds one pending frame. If serial output falls behind, the newest frame replaces the pending one.
+3. [frame_protocol.cpp](src/spectator/frame_protocol.cpp) encodes the frame as a `DINO1` line. The fields are width, height, ground Y, score, difficulty, screen, pose, and obstacle count, followed by the Dino rectangle and up to 16 obstacle rectangles. A rectangle contains X, Y, width, and height in hundredths of a world pixel. This preserves fractional and negative coordinates on the wire and keeps the fields readable in a serial terminal.
+4. [spectator_main.cpp](src/platform/desktop/spectator_main.cpp) reads the most recent complete frame and uses one uniform scale to fit the scene to the window. It draws the Dino sprite for the received pose, the obstacles, and the HUD. Game simulation and input run on the ESP32.

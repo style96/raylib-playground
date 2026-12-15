@@ -8,10 +8,10 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "game/dino/dino_game.h"
+#include "spectator_stream.h"
 #include <algorithm>
 #include <array>
 #include <cstdint>
-#include <cstdio>
 #include <cstring>
 enum {
   OLED_WIDTH = 128,
@@ -295,22 +295,22 @@ extern "C" void app_main(void) {
   dino_game.SetDinoSpriteData({8.0f, 8.0f}, std::vector<std::uint8_t>(64, 1));
   bool forceRefresh = true;
   ScreenState previousState = ScreenState::GameOver;
+  SpectatorStream spectator;
+  spectator.Start();
   // auto timing = set_target_fps(25);
   FrameTiming timing{xTaskGetTickCount(), pdMS_TO_TICKS(30)};
   while (1) {
-    auto loopWhileStart = esp_timer_get_time();
     const TickType_t now = xTaskGetTickCount();
     const TickType_t elapsed_ticks = now - previous_tick;
     previous_tick = now;
     const float dt_seconds =
         static_cast<float>(elapsed_ticks) / configTICK_RATE_HZ;
-    printf("dt_seconds %f \n", dt_seconds);
     bool right_pressed = button_pressed(&right_button);
     bool down_pressed = false;
-    auto UpdateStart = esp_timer_get_time();
     dino_game.Update(dt_seconds, right_pressed, right_pressed, OLED_WIDTH,
                      OLED_HEIGHT, false, down_pressed);
-    auto UpdateEnd = esp_timer_get_time();
+    spectator.Publish(dino_game.CaptureFrame(
+        OLED_WIDTH, OLED_HEIGHT, OLED_HEIGHT, esp_timer_get_time() / 1000));
 
     ScreenState currState = dino_game.GetScreenState();
 
@@ -338,15 +338,6 @@ extern "C" void app_main(void) {
       break;
     }
     previousState = currState;
-    auto SwitchEnd = esp_timer_get_time();
-
-    const auto UpdateUs = UpdateEnd - UpdateStart;
-    const auto WhileLoopTillUpdateUs = UpdateStart - loopWhileStart;
-    const auto SwitchUs = SwitchEnd - UpdateEnd;
-
-    printf("game_update() :  %llu us, WhileLoopTillUpdateUs: %llu us , "
-           "SwitchUs (drawWold): %llu us \n",
-           UpdateUs, WhileLoopTillUpdateUs, SwitchUs);
     xTaskDelayUntil(&timing.schedule, timing.period);
   }
 }

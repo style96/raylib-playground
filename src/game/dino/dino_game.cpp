@@ -39,6 +39,37 @@ const playground::Rect DinoGame::GetDinoBounds() const {
   return dino_.getBounds();
 }
 
+DinoFrame DinoGame::CaptureFrame(int width, int height, int groundY,
+                                 std::uint64_t elapsedMs) const {
+  DinoFrame frame{
+      .width = width,
+      .height = height,
+      .groundY = groundY,
+      .score = GetScore(),
+      .difficulty = GetDifficultyLevel(),
+      .screen = GetScreenState(),
+      .dino = GetDinoBounds(),
+  };
+  if (frame.screen == ScreenState::GameOver) {
+    frame.pose = DinoPose::Dead;
+  } else if (frame.screen == ScreenState::Playing) {
+    constexpr int runStepMs = 120;
+    if (frame.dino.y < groundY - frame.dino.height) {
+      frame.pose = DinoPose::Jump;
+    } else {
+      frame.pose = elapsedMs / runStepMs % 2 == 0 ? DinoPose::RunLeft
+                                                 : DinoPose::RunRight;
+    }
+  }
+  for (const auto &obstacle : obstacles_) {
+    if (frame.obstacleCount == DinoFrame::maxObstacles) {
+      break;
+    }
+    frame.obstacles[frame.obstacleCount++] = obstacle.getBounds();
+  }
+  return frame;
+}
+
 void DinoGame::Update(float dt, bool enterPressed, bool jumpPressed,
                       float worldWidth, float groundY, bool blinkDetected,
                       bool downPressed) {

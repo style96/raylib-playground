@@ -23,3 +23,7 @@ add_test(NAME collider_edge_touch       COMMAND collider_test edge_touch)
 add_test(NAME collider_transparent      COMMAND collider_test transparent)
 add_test(NAME collider_fractional       COMMAND collider_test fractional)
 add_test(NAME collider_invalid_mask     COMMAND collider_test invalid_mask)
+
+add_executable(spectator_test spectator_test.cpp)
+target_link_libraries(spectator_test PRIVATE playground_game playground_frame_protocol)
+add_test(NAME spectator_live_frames COMMAND spectator_test)

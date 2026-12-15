@@ -2,9 +2,8 @@
 
 #include "Dino.h"
 #include "Obstacle.h"
+#include "dino_frame.h"
 #include <vector>
-
-enum class ScreenState { Menu, Playing, GameOver };
 
 class DinoGame {
 private:
@@ -34,6 +33,8 @@ public:
   int GetDifficultyLevel() const;
   int GetScore() const;
   const playground::Rect GetDinoBounds() const;
+  DinoFrame CaptureFrame(int width, int height, int groundY,
+                         std::uint64_t elapsedMs) const;
   void Update(float dt, bool enterPressed, bool jumpPressed, float worldWidth,
               float groundY, bool blinkDetected, bool downPressed);
   void SetDinoSpriteData(playground::Vec2 size,
