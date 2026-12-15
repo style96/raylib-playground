@@ -104,45 +104,6 @@ static bool button_pressed(button_t *button) {
   return pressed;
 }
 
-void drawMenu(esp_lcd_panel_handle_t panel) {
-
-  const uint8_t letter_g[3] = {0x7f, 0x49, 0x7b};
-  const uint8_t letter_a[3] = {0x7f, 0x9, 0x7f};
-  const uint8_t letter_m[5] = {0x7f, 0x3, 0xf, 0x3, 0x7f};
-  const uint8_t letter_e[3] = {0x7f, 0x49, 0x49};
-  const int scale = 5;
-
-  static uint8_t frame[OLED_WIDTH * OLED_HEIGHT / 8];
-  memset(frame, 0, sizeof(frame));
-
-  for (int y = 0; y < 7 * scale; y++) {
-    for (int x = 0; x < 3 * scale; x++) {
-      if (letter_g[x / scale] & (1U << (y / scale))) {
-        int screen_x = 20 + x;
-        int screen_y = 16 + y;
-        frame[(screen_y / 8) * OLED_WIDTH + screen_x] |= 1U << (screen_y % 8);
-      }
-      if (letter_a[x / scale] & (1U << (y / scale))) {
-        int screen_x = 20 + scale * 4 + x;
-        int screen_y = 16 + y;
-        frame[(screen_y / 8) * OLED_WIDTH + screen_x] |= 1U << (screen_y % 8);
-      }
-      if (letter_m[x / 3] & (1U << (y / 3))) {
-        int screen_x = 20 + scale * 8 + x;
-        int screen_y = 16 + y;
-        frame[(screen_y / 8) * OLED_WIDTH + screen_x] |= 1U << (screen_y % 8);
-      }
-      if (letter_e[x / scale] & (1U << (y / scale))) {
-        int screen_x = 20 + scale * 12 + x;
-        int screen_y = 16 + y;
-        frame[(screen_y / 8) * OLED_WIDTH + screen_x] |= 1U << (screen_y % 8);
-      }
-    }
-  }
-  ESP_ERROR_CHECK(
-      esp_lcd_panel_draw_bitmap(panel, 0, 0, OLED_WIDTH, OLED_HEIGHT, frame));
-}
-
 constexpr TickType_t framePeriodForFps(int targetFps) {
   return 1 + (configTICK_RATE_HZ - 1) / targetFps;
 }
@@ -268,7 +229,42 @@ void drawGame_dirty(esp_lcd_panel_handle_t panel,
 
   oled_flush_dirty(panel);
 }
+void drawMenu(esp_lcd_panel_handle_t panel) {
 
+  const uint8_t letter_g[3] = {0x7f, 0x49, 0x7b};
+  const uint8_t letter_a[3] = {0x7f, 0x9, 0x7f};
+  const uint8_t letter_m[5] = {0x7f, 0x3, 0xf, 0x3, 0x7f};
+  const uint8_t letter_e[3] = {0x7f, 0x49, 0x49};
+  const int scale = 5;
+
+  gfx_clear();
+
+  for (int y = 0; y < 7 * scale; y++) {
+    for (int x = 0; x < 3 * scale; x++) {
+      if (letter_g[x / scale] & (1U << (y / scale))) {
+        int screen_x = 20 + x;
+        int screen_y = 16 + y;
+        framebuffer[screen_y / 8][screen_x] |= 1U << (screen_y % 8);
+      }
+      if (letter_a[x / scale] & (1U << (y / scale))) {
+        int screen_x = 20 + scale * 4 + x;
+        int screen_y = 16 + y;
+        framebuffer[screen_y / 8][screen_x] |= 1U << (screen_y % 8);
+      }
+      if (letter_m[x / 3] & (1U << (y / 3))) {
+        int screen_x = 20 + scale * 8 + x;
+        int screen_y = 16 + y;
+        framebuffer[screen_y / 8][screen_x] |= 1U << (screen_y % 8);
+      }
+      if (letter_e[x / scale] & (1U << (y / scale))) {
+        int screen_x = 20 + scale * 12 + x;
+        int screen_y = 16 + y;
+        framebuffer[screen_y / 8][screen_x] |= 1U << (screen_y % 8);
+      }
+    }
+  }
+  oled_flush(panel);
+}
 extern "C" void app_main(void) {
   const GameConfig config{
       .minObstacleWidth = 6.0f,
@@ -296,7 +292,7 @@ extern "C" void app_main(void) {
   bool forceRefresh = true;
   ScreenState previousState = ScreenState::GameOver;
   // auto timing = set_target_fps(25);
-  FrameTiming timing{xTaskGetTickCount(), pdMS_TO_TICKS(30)};
+  FrameTiming timing{xTaskGetTickCount(), pdMS_TO_TICKS(20)};
   while (1) {
     auto loopWhileStart = esp_timer_get_time();
     const TickType_t now = xTaskGetTickCount();
