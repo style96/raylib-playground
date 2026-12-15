@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.22.1)
 project(RaylibPlayground LANGUAGES C CXX)
 
 option(PLAYGROUND_ENABLE_SMARTSPECTRA "Enable SmartSpectra camera input" OFF)
+option(PLAYGROUND_ENABLE_ESP32_LINK "Enable the ESP32 serial client" OFF)
 option(PLAYGROUND_BUILD_DESKTOP "Build the Raylib desktop application" ON)
 include(CTest) # Defines the BUILD_TESTING option, enabled by default.
 
@@ -51,6 +52,18 @@ add_executable(raylib_playground src/platform/desktop/main.cpp
 target_compile_features(raylib_playground PRIVATE cxx_std_20)
 target_link_libraries(raylib_playground PRIVATE raylib playground_game)
 
+if(PLAYGROUND_ENABLE_ESP32_LINK)
+  find_path(SERIALPORT_INCLUDE_DIR libserialport.h REQUIRED)
+  find_library(SERIALPORT_LIBRARY NAMES serialport libserialport REQUIRED)
+  target_sources(raylib_playground PRIVATE
+    src/platform/desktop/remote_dino.cpp
+    src/platform/link/game_link.cpp
+  )
+  target_include_directories(raylib_playground PRIVATE "${SERIALPORT_INCLUDE_DIR}")
+  target_link_libraries(raylib_playground PRIVATE "${SERIALPORT_LIBRARY}")
+  target_compile_definitions(raylib_playground PRIVATE PLAYGROUND_HAS_ESP32_LINK)
+endif()
+
 if(PLAYGROUND_ENABLE_SMARTSPECTRA)
   find_package(SmartSpectra CONFIG REQUIRED HINTS "$ENV{SMARTSPECTRA_SDK_PATH}")
   target_sources(raylib_playground PRIVATE src/input/smartspectra_source.cpp)
@@ -60,6 +73,14 @@ endif()
 endif()
 
 if(BUILD_TESTING)
+add_executable(game_link_test
+  test/game_link_test.cpp
+  src/platform/link/game_link.cpp
+  src/platform/link/dino_host.cpp
+)
+target_link_libraries(game_link_test PRIVATE playground_game)
+target_compile_features(game_link_test PRIVATE cxx_std_20)
+add_test(NAME esp32_game_link COMMAND game_link_test)
 
 # testing binary helpers
 add_executable(cpp_test test/helpers-verification.cpp)

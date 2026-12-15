@@ -1,6 +1,6 @@
 #pragma once
 #include "../../core/math_types.h"
-#include "../../game/dino/dino_game.h"
+#include "../../game/dino/dino_scene.h"
 
 class DinoAssets;
 
@@ -11,7 +11,7 @@ private:
   void drawMenu(float fontScale) const;
   void drawWorld(float screenWidth, float groundY,
                  const playground::Rect dinoBounds,
-                 const std::vector<Obstacle> &obstacles);
+                 const std::vector<playground::Rect> &obstacles);
   void drawHud(int difficultyLevel, int score, float fontScale) const;
   void drawGameOverOverlay(float screenWidth, float screenHeight,
                            float fontScale) const;
@@ -19,5 +19,5 @@ private:
 public:
   explicit DinoRenderer(const DinoAssets &assets);
   void Draw(float screenWidth, float groundY, float screenHeight,
-            float viewportScale, const DinoGame &game);
+            float viewportScale, const DinoScene &scene);
 };

@@ -11,5 +11,6 @@ private:
 
 public:
   explicit Application(BlinkSource &blinkSource);
-  bool Run(SmartSpectraSource *cameraSource = nullptr);
+  bool Run(SmartSpectraSource *cameraSource = nullptr,
+           const char *serialPort = nullptr);
 };

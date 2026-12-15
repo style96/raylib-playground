@@ -1,5 +1,4 @@
 #include "dino_renderer.h"
-#include "../../game/dino/Obstacle.h"
 #include "dino_assets.h"
 #include <algorithm>
 #include <cmath>
@@ -42,25 +41,25 @@ void DinoRenderer::drawDino(playground::Rect bounds) const {
 DinoRenderer::DinoRenderer(const DinoAssets &assets) : assets_(assets) {}
 
 void DinoRenderer::Draw(float screenWidth, float groundY, float screenHeight,
-                        float viewportScale, const DinoGame &game) {
+                        float viewportScale, const DinoScene &scene) {
   const float outputFontSize = hudFontSize * viewportScale;
   const float fontScale = std::max(
       1.0f, minHudOutputFontSize /
                 std::max(outputFontSize, minHudOutputFontSize / maxUiFontScale));
 
-  switch (game.GetScreenState()) {
+  switch (scene.state) {
   case ScreenState::Menu:
     drawMenu(fontScale);
     break;
 
   case ScreenState::Playing:
-    drawWorld(screenWidth, groundY, game.GetDinoBounds(), game.GetObstacles());
-    drawHud(game.GetDifficultyLevel(), game.GetScore(), fontScale);
+    drawWorld(screenWidth, groundY, scene.dino, scene.obstacles);
+    drawHud(scene.difficulty, scene.score, fontScale);
     break;
 
   case ScreenState::GameOver:
-    drawWorld(screenWidth, groundY, game.GetDinoBounds(), game.GetObstacles());
-    drawHud(game.GetDifficultyLevel(), game.GetScore(), fontScale);
+    drawWorld(screenWidth, groundY, scene.dino, scene.obstacles);
+    drawHud(scene.difficulty, scene.score, fontScale);
     drawGameOverOverlay(screenWidth, screenHeight, fontScale);
     break;
   }
@@ -73,12 +72,11 @@ void DinoRenderer::drawMenu(float fontScale) const {
 
 void DinoRenderer::drawWorld(float screenWidth, float groundY,
                              const playground::Rect dinoBounds,
-                             const std::vector<Obstacle> &obstacles) {
+                             const std::vector<playground::Rect> &obstacles) {
   DrawLineEx({0.0f, groundY}, {screenWidth, groundY}, groundLineThickness, BLACK);
   drawDino(dinoBounds);
 
-  for (const auto &obstacle : obstacles) {
-    const auto bounds = obstacle.getBounds();
+  for (const auto &bounds : obstacles) {
     DrawRectangleRec(Rectangle{bounds.x, bounds.y, bounds.width, bounds.height},
                      BLACK);
   }

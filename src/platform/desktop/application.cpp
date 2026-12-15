@@ -10,6 +10,13 @@
 #include "dino_assets.h"
 
 #include "dino_renderer.h"
+#ifdef PLAYGROUND_HAS_ESP32_LINK
+#include "remote_dino.h"
+#include <optional>
+
+static_assert(windowConfig::logicalWidth == game_link::worldWidth);
+static_assert(windowConfig::logicalHeight == game_link::worldHeight);
+#endif
 #include <algorithm>
 #include <filesystem>
 #include <raylib.h>
@@ -17,7 +24,15 @@
 Application::Application(BlinkSource &blinkSource)
     : blinkSource_(blinkSource) {}
 
-bool Application::Run(SmartSpectraSource *cameraSource) {
+bool Application::Run(SmartSpectraSource *cameraSource, const char *serialPort) {
+#ifdef PLAYGROUND_HAS_ESP32_LINK
+  std::optional<RemoteDino> remote;
+  if (serialPort) {
+    remote.emplace(serialPort);
+  }
+#else
+  (void)serialPort;
+#endif
   SetConfigFlags(FLAG_WINDOW_RESIZABLE);
   InitWindow(windowConfig::initialWindowWidth, windowConfig::initialWindowHeight,
              windowConfig::title);
@@ -63,9 +78,39 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
         const bool manualBlink = IsKeyPressed(KEY_SPACE);
         const bool sourceBlink = blinkSource_.Poll(dt);
         const bool blinkDetected = sourceBlink || manualBlink;
-        game_.Update(dt, enterPressed, jumpPressed, logicalWidth, groundY,
-                     blinkDetected, downPressed);
+#ifdef PLAYGROUND_HAS_ESP32_LINK
+        if (remote) {
+          unsigned actions = 0;
+          if (IsWindowFocused()) {
+            if (enterPressed ||
+                IsGamepadButtonPressed(0, GAMEPAD_BUTTON_MIDDLE_RIGHT)) {
+              actions |= game_link::Start;
+            }
+            if (jumpPressed ||
+                IsGamepadButtonPressed(0, GAMEPAD_BUTTON_RIGHT_FACE_DOWN)) {
+              actions |= game_link::Jump;
+            }
+            if (downPressed ||
+                IsGamepadButtonPressed(0, GAMEPAD_BUTTON_LEFT_FACE_DOWN)) {
+              actions |= game_link::Fall;
+            }
+            if (manualBlink) {
+              actions |= game_link::Blink;
+            }
+          }
+          remote->Poll(GetTime(), actions);
+        } else
+#endif
+        {
+          game_.Update(dt, enterPressed, jumpPressed, logicalWidth, groundY,
+                       blinkDetected, downPressed);
+        }
+#ifdef PLAYGROUND_HAS_ESP32_LINK
+        blinkAnimation.Update(dt, remote ? manualBlink && IsWindowFocused()
+                                         : blinkDetected);
+#else
         blinkAnimation.Update(dt, blinkDetected);
+#endif
 #ifdef PLAYGROUND_HAS_SMARTSPECTRA
 
         if (cameraSource && cameraSource->TakePreviewFrame(previewFrame)) {
@@ -93,8 +138,19 @@ bool Application::Run(SmartSpectraSource *cameraSource) {
                                              windowHeight / logicalHeight);
         BeginTextureMode(scene);
         ClearBackground(RAYWHITE);
-        dinoRenderer.Draw(logicalWidth, groundY, logicalHeight, viewportScale,
-                          game_);
+#ifdef PLAYGROUND_HAS_ESP32_LINK
+        if (remote) {
+          dinoRenderer.Draw(logicalWidth, groundY, logicalHeight, viewportScale,
+                            remote->Scene());
+          if (!remote->IsLive(GetTime())) {
+            DrawText("Waiting for ESP32", 40, 100, 24, MAROON);
+          }
+        } else
+#endif
+        {
+          dinoRenderer.Draw(logicalWidth, groundY, logicalHeight, viewportScale,
+                            CaptureScene(game_));
+        }
 #ifdef PLAYGROUND_HAS_SMARTSPECTRA
         if (previewTexture.id != 0) {
           constexpr float previewMargin = 16.0f;

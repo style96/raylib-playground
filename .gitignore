@@ -8,3 +8,6 @@
 /.vs/
 AGENTS.md
 image.png
+/firmware/build/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
